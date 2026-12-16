@@ -57,7 +57,7 @@ details.kerdes:not([open]) .valasz-gomb .zar{display:none}
   section{padding-left:20px!important;padding-right:20px!important}
   section[style*="padding: 104px"],section[style*="padding: 96px"]{padding-top:60px!important;padding-bottom:60px!important}
   section[style*="padding: 88px"]{padding-top:56px!important;padding-bottom:56px!important}
-  [style*="padding: 44px 40px"],[style*="padding: 56px 48px"],[style*="padding: 36px 40px"]{padding:28px 20px!important}
+  [style*="padding: 44px 40px"],[style*="padding: 56px 48px"],[style*="padding: 36px 40px"],[style*="padding: 36px 32px"]{padding:28px 20px!important}
   [style*="padding: 28px 32px"]{padding:22px 20px!important}
   .vj-sor>figure{flex-basis:85%;min-width:0}
   .lablec{padding:32px 20px 28px}

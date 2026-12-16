@@ -9,11 +9,12 @@ lablecSzoveg: "Az egyéni támogató beszélgetések célja a szakítást követ
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <img alt="Gigi portréja" style="aspect-ratio: 4 / 5; border-radius: 220px 220px 24px 24px; display: block; min-width: 0; object-fit: cover; object-position: center top; width: 100%; max-height: 467px" src="/assets/img/gigi-portre.jpg">
 </div><div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+{% if not beallitasok.foglalas_nyitva %}<p style="align-self: flex-start; padding: 8px 16px; border-radius: 999px; background: #FFD7DC; color: #4A3D36; font-size: 15px; font-weight: 700; letter-spacing: 0.06em">JANUÁRTÓL indulnak az alkalmak</p>{% endif %}
 <p style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E7A6B">Egyéni online alkalom</p>
 <h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 68px; line-height: 1.05; color: #4A3D36"><span style="font-size: 50px">Nem kell egyedül végigmenned rajta.</span><br><font color="#a0675f"><i style="font-size: 46px">Egyéni támogató beszélgetés.</i></font></h1>
 <p style="font-size: 19px; max-width: 540px; color: #5A4C44">Egy nyugodt, ítélkezésmentes óra, ahol kimondhatod, ami a szakítás óta benned van és együtt keressük meg a következő apró lépést, hogy jobban legyél.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
-<a href="#foglalas" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Időpontot foglalok</a>
+{% if beallitasok.foglalas_nyitva %}<a href="#foglalas" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Időpontot foglalok</a>{% else %}<a href="#foglalas" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Érdeklődöm, értesíts januárban</a>{% endif %}
 <a href="#alkalmak" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; color: #4F5B4D; font-weight: 600">Milyen alkalmak vannak?</a>
 </div>
 </div>
@@ -46,7 +47,7 @@ lablecSzoveg: "Az egyéni támogató beszélgetések célja a szakítást követ
 
 <section id="hogyan" style="background: #F4ECE4; padding: 96px 32px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
-<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 46px; color: #4A3D36">Így zajlik a foglalás:</h2>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 46px; color: #4A3D36">Így zajlik a foglalás{% if not beallitasok.foglalas_nyitva %} januártól{% endif %}:</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
 <div style="background: #FFF8F4; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
 <p style="font-family: 'Cormorant Garamond', serif; font-size: 40px; color: #A0675F; line-height: 1">01</p>
@@ -111,6 +112,7 @@ lablecSzoveg: "Az egyéni támogató beszélgetések célja a szakítást követ
 </section>
 {% endif %}
 
+{% if beallitasok.foglalas_nyitva %}
 <section id="foglalas" style="background: #4A3D36; color: #FFF8F4; padding: 96px 32px">
 <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; align-items: center; text-align: center">
 <h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 50px; line-height: 1.1">Válassz egy időpontot, ami neked jó</h2>
@@ -127,6 +129,27 @@ lablecSzoveg: "Az egyéni támogató beszélgetések célja a szakítást követ
 {% if beallitasok.foglalo_link %}<a href="{{ beallitasok.foglalo_link }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #FFD7DC; color: #4A3D36; font-weight: 600; text-decoration: none">Megnyitom a foglalóoldalt külön ablakban</a>{% endif %}
 </div>
 </section>
+{% else %}
+<section id="foglalas" style="background: #4A3D36; color: #FFF8F4; padding: 96px 32px">
+<div style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="align-self: flex-start; padding: 8px 16px; border-radius: 999px; background: #FFD7DC; color: #4A3D36; font-size: 15px; font-weight: 700; letter-spacing: 0.06em">JANUÁRTÓL</p>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 50px; line-height: 1.1">Januártól lehet időpontot foglalni</h2>
+<p style="font-size: 18px; color: #EADFD6">Az egyéni beszélgetések januárban indulnak. Ha érdekel, iratkozz fel előre: elsőként szólok, amikor megnyílik a foglalás.</p>
+</div>
+<form name="beszelgetes-erdeklodes" method="POST" action="/koszonjuk-erdeklodes/" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 380px; min-width: 0; background: #FFF8F4; color: #3F342E; border-radius: 28px; padding: 36px 32px; display: flex; flex-direction: column; gap: 14px">
+<input type="hidden" name="form-name" value="beszelgetes-erdeklodes">
+<p class="rejtett"><label>Ne töltsd ki: <input name="bot-field"></label></p>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #4A3D36">Keresztneved<input type="text" name="keresztnev" required autocomplete="given-name" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #4A3D36">E-mail-címed<input type="email" name="email" required autocomplete="email" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #4A3D36">Melyik alkalom érdekel?<select name="alkalom" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF; padding: 0 12px"><option>Ismerkedő beszélgetés (15 perc, ingyenes)</option><option>Egyéni alkalom (50 perc)</option><option>Még nem tudom</option></select></label>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #5A4C44"><input type="checkbox" name="hozzajarulas" value="igen" required style="width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #4F5B4D"><span>Hozzájárulok, hogy e-mailben értesítést kapjak, amikor megnyílik az időpontfoglalás. Az <a href="/adatkezeles/">adatkezelési tájékoztatót</a> megismertem.</span></label>
+<button type="submit" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 0; background: #4F5B4D; color: #FFF8F4; font-weight: 600; cursor: pointer">Értesíts, ha indul a foglalás</button>
+<p style="font-size: 14px; color: #6B5B52; text-align: center">Semmi kötelezettség. Bármikor leiratkozhatsz.</p>
+</form>
+</div>
+</section>
+{% endif %}
 
 <section id="gyik" style="max-width: 860px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 32px">
 <h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 46px; color: #4A3D36">Gyakori kérdések</h2>

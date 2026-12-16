@@ -8,7 +8,7 @@ layout: layouts/alap.njk
 <p style="font-size: 19px; max-width: 560px; color: #5A4C44">Egy szakítás után minden összekuszálódhat. Itt nem kell gyorsan túllenned rajta, és nem kell úgy tenned, mintha minden rendben lenne. Segítek megérteni, mi zajlik benned, és apró lépésenként visszatalálni önmagadhoz.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
 {% if beallitasok.kviz %}<a href="/kviz/" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Hol tartasz most? Töltsd ki a kvízt</a>{% endif %}
-{% if beallitasok.beszelgetes %}<a href="/beszelgetes/" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; color: #4F5B4D; font-weight: 600">Személyes beszélgetést foglalok</a>{% endif %}
+{% if beallitasok.beszelgetes %}<a href="/beszelgetes/" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; color: #4F5B4D; font-weight: 600">{% if beallitasok.foglalas_nyitva %}Személyes beszélgetést foglalok{% else %}Személyes beszélgetés januártól{% endif %}</a>{% endif %}
 </div>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
@@ -42,7 +42,7 @@ layout: layouts/alap.njk
 <p style="font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #4F5B4D">Online · 15 vagy 50 perc</p>
 <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 500; line-height: 1.1; color: #3B4539">Egyéni támogató beszélgetés</h3>
 <p style="color: #3F4A3D">Egy nyugodt, ítélkezésmentes alkalom, ahol kimondhatod, ami benned van. Kezdhetjük egy ingyenes ismerkedő beszélgetéssel.</p>
-{% if beallitasok.beszelgetes %}<a href="/beszelgetes/" style="margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Időpontot foglalok</a>{% endif %}
+{% if beallitasok.beszelgetes %}<a href="/beszelgetes/" style="margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">{% if beallitasok.foglalas_nyitva %}Időpontot foglalok{% else %}Januártól – érdeklődöm{% endif %}</a>{% endif %}
 </div>
 {% endif %}
 <div style="background: #FFFFFF; border: 1px solid #E8DCCF; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 16px">

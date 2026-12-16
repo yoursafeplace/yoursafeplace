@@ -30,6 +30,7 @@ collections:
           - { label: "Kérdezz tőlem oldal látható", name: kerdezz, widget: boolean, default: true }
           - { label: "Levél önmagadnak oldal látható", name: level, widget: boolean, default: true }
           - { label: "Rólam oldal látható", name: rolam, widget: boolean, default: true }
+          - { label: "Időpontfoglalás nyitva", name: foglalas_nyitva, widget: boolean, default: false, hint: "Kikapcsolva a Személyes beszélgetés oldalon „Januártól” felirat és előzetes feliratkozás látszik. Bekapcsolva megjelenik a foglalónaptár." }
           - label: "Időpontfoglaló (Cal.com) linkje"
             name: foglalo_link
             widget: string
