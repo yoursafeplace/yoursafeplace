@@ -1,5 +1,27 @@
 /* (Y)our safe place – apró interakciók */
 document.addEventListener("DOMContentLoaded", function () {
+  // Levél önmagadnak: beküldés az oldalon belül, névre szóló visszaigazolással
+  var lf = document.getElementById("level-form");
+  if (lf && window.fetch) {
+    var siker = document.getElementById("level-siker"), hiba = document.getElementById("level-hiba");
+    lf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var gomb = lf.querySelector("button[type=submit]"); gomb.disabled = true; hiba.hidden = true;
+      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(lf)).toString() })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          var nev = (lf.elements.nev.value || "").trim();
+          siker.querySelector("[data-nev]").textContent = nev || "jövőbeli önmagam";
+          lf.hidden = true; siker.hidden = false;
+          siker.querySelector("h2").focus();
+        })
+        .catch(function () { hiba.hidden = false; })
+        .then(function () { gomb.disabled = false; });
+    });
+    siker.querySelector("[data-ujra]").addEventListener("click", function () {
+      lf.reset(); siker.hidden = true; lf.hidden = false;
+    });
+  }
   // Hamburger menü (telefonon)
   var mg = document.querySelector(".menu-gomb");
   if (mg) {

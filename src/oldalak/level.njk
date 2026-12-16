@@ -43,7 +43,7 @@ aktiv: level
 </div>
 
 <div style="flex: 999 1 520px; min-width: 0; background: #FFF8F4; border-radius: 32px; padding: 44px 40px">
-<form name="level" method="POST" action="/koszonjuk-level/" data-netlify="true" netlify-honeypot="bot-field" style="display: flex; flex-direction: column; gap: 18px">
+<form id="level-form" name="level" method="POST" action="/koszonjuk-level/" data-netlify="true" netlify-honeypot="bot-field" style="display: flex; flex-direction: column; gap: 18px">
 <input type="hidden" name="form-name" value="level">
 <p class="rejtett"><label>Ne töltsd ki: <input name="bot-field"></label></p>
 <h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 38px; line-height: 1.1; color: #4A3D36">Kedves jövőbeli önmagam…</h2>
@@ -55,7 +55,27 @@ aktiv: level
 <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #5A4C44"><input type="checkbox" name="hozzajarulas" value="igen" required style="width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #4F5B4D"><span>Hozzájárulok, hogy a levelemet és az e-mail-címemet 2027. december 31-ig tárolják, és ekkor e-mailben elküldjék nekem. Az <a href="/adatkezeles/">adatkezelési tájékoztatót</a> megismertem.</span></label>
 <button type="submit" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 0; background: #4F5B4D; color: #FFF8F4; font-weight: 600; cursor: pointer">Elküldöm a jövőbe</button>
 </form>
+<div id="level-siker" hidden style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start; padding: 24px 0">
+<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#A0675F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>
+<h2 tabindex="-1" style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 38px; line-height: 1.1; color: #4A3D36">Kedves <span data-nev>…</span>, a leveled úton van a jövőbe.</h2>
+<p style="color: #5A4C44">2027. december 31-én megérkezik az e-mail-fiókodba. Addig is: légy türelmes magaddal. Minden nap számít, akkor is, ha nem érzed.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="/#ertesites" style="display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; line-height: 1.3; border-radius: 999px; background: #FFD7DC; color: #4A3D36; font-weight: 600; text-decoration: none">Értesítést kérek az eseményekről</a>
+<button type="button" data-ujra style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #4F5B4D; background: transparent; color: #3B4539; font-weight: 600; cursor: pointer">Írok még egyet</button>
 </div>
+</div>
+<p id="level-hiba" hidden role="alert" style="margin-top: 14px; font-size: 15px; color: #7A4F49; background: #FBEAEC; border-radius: 12px; padding: 12px 14px">Most valami hiba történt, és a leveled nem ment el. Kérlek, próbáld újra pár perc múlva – a szöveged itt marad.</p>
+</div>
+</div>
+</section>
+
+<section style="padding: 64px 32px 0">
+<div style="max-width: 1200px; margin: 0 auto; background: #FBEAEC; border-radius: 28px; padding: 36px 40px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 34px; line-height: 1.15; color: #4A3D36">Nem kell egyedül végigcsinálnod</h2>
+<p style="color: #5A4C44">Szakításfeldolgozó és önbizalomnövelő workshopok, közösségi találkozók – szólok, amikor indul a következő.</p>
+</div>
+<a href="/#ertesites" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Szeretnék értesülni az eseményekről</a>
 </div>
 </section>
 

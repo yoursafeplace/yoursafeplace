@@ -24,6 +24,7 @@ input,select,textarea,button{font:inherit;color:inherit}
 
 .mezo{min-height:50px;padding:0 16px;border-radius:14px;border:1px solid #B9C4B1;background:#FFF8F4;font-weight:400;width:100%}
 textarea.mezo{padding:14px 16px;min-height:160px;resize:vertical}
+[hidden]{display:none!important}
 .rejtett{position:absolute!important;left:-9999px}
 
 details.kerdes summary{list-style:none;cursor:pointer}
