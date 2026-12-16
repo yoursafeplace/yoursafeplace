@@ -1,0 +1,62 @@
+---
+layout: layouts/alap.njk
+title: Kapcsolat
+leiras: "Írj nekem: kérdés, visszajelzés vagy üzleti megkeresés – itt tudsz üzenetet küldeni."
+oldal: kapcsolat
+aktiv: kapcsolat
+---
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 72px; display: flex; flex-direction: column; gap: 20px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E7A6B">Kapcsolat</p>
+<h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 60px; line-height: 1.08; color: #4A3D36">Írj nekem, <i style="color: #A0675F">szívesen válaszolok.</i></h1>
+<p style="font-size: 19px; max-width: 680px; color: #5A4C44">Bármilyen megkeresésed van, itt tudsz e-mailt írni nekem – legyen szó kérdésről, visszajelzésről vagy üzleti megkeresésről. Az üzenetedre e-mailben válaszolok, arra a címre, amit megadsz.</p>
+</section>
+
+<section style="background: #F4ECE4; padding: 88px 32px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 38px; line-height: 1.1; color: #4A3D36">Miben kereshetsz?</h2>
+<div style="background: #FFF8F4; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<h3 style="font-size: 17px; font-weight: 600; color: #4A3D36; margin: 0">Személyes kérdés, visszajelzés</h3>
+<p style="font-size: 16px; color: #5A4C44">Ha a kvízzel, a beszélgetésekkel vagy az eseményekkel kapcsolatban kérdeznél, vagy csak megosztanád, mit adott neked az oldal.</p>
+</div>
+<div style="background: #FFF8F4; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<h3 style="font-size: 17px; font-weight: 600; color: #4A3D36; margin: 0">Üzleti megkeresés</h3>
+<p style="font-size: 16px; color: #5A4C44">Együttműködés, előadás, workshop, sajtó vagy bármilyen szakmai ajánlat – ezt is itt írd meg.</p>
+</div>
+{% if beallitasok.kerdezz %}<div style="background: #DDE3D8; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<h3 style="font-size: 17px; font-weight: 600; color: #3B4539; margin: 0">Névtelenül kérdeznél?</h3>
+<p style="font-size: 16px; color: #3F4A3D">Ha szakítással kapcsolatos kérdésed van, és nem szeretnéd megadni a neved, a <a href="/kerdezz/">Kérdezz tőlem</a> oldalon névtelenül is kérdezhetsz.</p>
+</div>{% endif %}
+</div>
+
+<div style="flex: 999 1 520px; min-width: 0; background: #FFF8F4; border-radius: 32px; padding: 44px 40px">
+<form id="kapcsolat-form" name="kapcsolat" method="POST" action="/koszonjuk-kapcsolat/" data-netlify="true" netlify-honeypot="bot-field" style="display: flex; flex-direction: column; gap: 16px">
+<input type="hidden" name="form-name" value="kapcsolat">
+<p class="rejtett"><label>Ne töltsd ki: <input name="bot-field"></label></p>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 38px; line-height: 1.1; color: #4A3D36">Üzenet nekem</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<label style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #4A3D36">Neved<input type="text" name="nev" required autocomplete="name" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF"></label>
+<label style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #4A3D36">E-mail-címed<input type="email" name="email" required autocomplete="email" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #4A3D36">Tárgy<input type="text" name="targy" required placeholder="Miről szeretnél írni?" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #4A3D36">Üzenet<textarea name="uzenet" required rows="8" placeholder="Írd ide az üzeneted…" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF; min-height: 180px"></textarea></label>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #5A4C44"><input type="checkbox" name="hozzajarulas" value="igen" required style="width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #4F5B4D"><span>Hozzájárulok, hogy a megadott adataimat a megkeresésem megválaszolásához kezeljék. Az <a href="/adatkezeles/">adatkezelési tájékoztatót</a> megismertem.</span></label>
+<button type="submit" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 0; background: #4F5B4D; color: #FFF8F4; font-weight: 600; cursor: pointer">Elküldöm az üzenetem</button>
+</form>
+<div id="kapcsolat-siker" hidden style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start; padding: 24px 0">
+<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#A0675F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>
+<h2 tabindex="-1" style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 38px; line-height: 1.1; color: #4A3D36">Köszönöm, <span data-nev>…</span>, megkaptam az üzeneted!</h2>
+<p style="color: #5A4C44">Hamarosan válaszolok e-mailben, arra a címre, amit megadtál.</p>
+<button type="button" data-ujra style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #4F5B4D; background: transparent; color: #3B4539; font-weight: 600; cursor: pointer">Új üzenet</button>
+</div>
+<p id="kapcsolat-hiba" hidden role="alert" style="margin-top: 14px; font-size: 15px; color: #7A4F49; background: #FBEAEC; border-radius: 12px; padding: 12px 14px">Most valami hiba történt, és az üzeneted nem ment el. Kérlek, próbáld újra pár perc múlva – a szöveged itt marad.</p>
+</div>
+</div>
+</section>
+
+<section style="max-width: 860px; margin: 0 auto; padding: 72px 32px 88px">
+<div style="background: #FBEAEC; border-radius: 20px; padding: 24px 28px; display: flex; flex-direction: column; gap: 6px">
+<p style="font-weight: 600; color: #4A3D36">Ha most nagyon nehéz</p>
+<p style="font-size: 16px; color: #5A4C44">Az üzenetekre nem azonnal válaszolok. Ha krízisben vagy, hívd a Lelki Elsősegély Telefonszolgálatot a 116-123-as ingyenes számon, vészhelyzetben a 112-t.</p>
+</div>
+</section>

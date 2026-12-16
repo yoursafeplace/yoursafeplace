@@ -22,6 +22,24 @@ document.addEventListener("DOMContentLoaded", function () {
       lf.reset(); siker.hidden = true; lf.hidden = false;
     });
   }
+  // Kapcsolat: beküldés az oldalon belül, névre szóló visszaigazolással
+  var kf = document.getElementById("kapcsolat-form");
+  if (kf && window.fetch) {
+    var ks = document.getElementById("kapcsolat-siker"), kh = document.getElementById("kapcsolat-hiba");
+    kf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var g = kf.querySelector("button[type=submit]"); g.disabled = true; kh.hidden = true;
+      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(kf)).toString() })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          ks.querySelector("[data-nev]").textContent = (kf.elements.nev.value || "").trim().split(" ").pop() || "kedves";
+          kf.hidden = true; ks.hidden = false; ks.querySelector("h2").focus();
+        })
+        .catch(function () { kh.hidden = false; })
+        .then(function () { g.disabled = false; });
+    });
+    ks.querySelector("[data-ujra]").addEventListener("click", function () { kf.reset(); ks.hidden = true; kf.hidden = false; });
+  }
   // Hamburger menü (telefonon)
   var mg = document.querySelector(".menu-gomb");
   if (mg) {

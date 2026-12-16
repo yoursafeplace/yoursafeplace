@@ -6,5 +6,6 @@ module.exports = [
   { kulcs: "blog", cim: "Blog", url: "/blog/" },
   { kulcs: "kerdezz", cim: "Kérdezz tőlem", url: "/kerdezz/" },
   { kulcs: "level", cim: "Levél önmagadnak", url: "/level/" },
-  { kulcs: "rolam", cim: "Rólam", url: "/rolam/" }
+  { kulcs: "rolam", cim: "Rólam", url: "/rolam/" },
+  { kulcs: "kapcsolat", cim: "Kapcsolat", url: "/kapcsolat/" }
 ];
