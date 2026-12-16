@@ -5,7 +5,6 @@ oldal: kerdezz
 aktiv: kerdezz
 lablecSzoveg: "A válaszok önismereti és edukációs céllal születnek, nem minősülnek pszichológiai tanácsadásnak vagy pszichoterápiának, és nem helyettesítik a szakember segítségét."
 ---
-{%- set temak = ["Érzések és feldolgozás", "Kapcsolattartás az exszel", "Önbizalom, önértékelés", "Újrakezdés, új kapcsolat", "Egyéb"] -%}
 <section style="max-width: 900px; margin: 0 auto; padding: 48px 32px 56px; display: flex; flex-direction: column; gap: 20px">
 <p style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E7A6B">Kérdezz tőlem · névtelenül</p>
 <h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 60px; line-height: 1.05; color: #4A3D36">Ami nem hagy nyugodni, <i style="color: #A0675F">azt itt kimondhatod.</i></h1>
@@ -23,18 +22,11 @@ lablecSzoveg: "A válaszok önismereti és edukációs céllal születnek, nem m
 <h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 46px; line-height: 1.1; color: #4A3D36">Amit mások kérdeztek</h2>
 </div>
 {% if collections.valaszok.length %}
-<div role="group" aria-label="Szűrés téma szerint" class="szuro" data-cel="#valasz-lista" style="display: flex; flex-wrap: wrap; gap: 10px">
-<button type="button" data-tema="" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #4A3D36; background: #4A3D36; color: #FFF8F4; font-size: 15px; font-weight: 600; cursor: pointer">Összes</button>
-{%- for t in temak %}
-<button type="button" data-tema="{{ t }}" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #E0D0C2; background: #FFF8F4; color: #4A3D36; font-size: 15px; font-weight: 600; cursor: pointer">{{ t }}</button>
-{%- endfor %}
-</div>
 <div id="valasz-lista" style="display: flex; flex-direction: column; gap: 16px">
 {%- for v in collections.valaszok %}
-<details class="kerdes" data-tema="{{ v.data.tema }}"{% if loop.first %} open{% endif %} style="background: #FFF8F4; border-radius: 22px; padding: 28px 32px">
+<details class="kerdes"{% if loop.first %} open{% endif %} style="background: #FFF8F4; border-radius: 22px; padding: 28px 32px">
 <summary style="display: flex; flex-direction: column; gap: 14px">
 <span style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px">
-<span style="padding: 4px 12px; border-radius: 999px; background: #FBEAEC; color: #7A4F49; font-weight: 600">{{ v.data.tema }}</span>
 <span style="color: #6B5B52">Névtelen{% if v.data.nem %} · {{ v.data.nem }}{% endif %}{% if v.data.kor %}, {{ v.data.kor }} éves{% endif %} · {{ v.date | datum }}</span>
 </span>
 <span style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; line-height: 1.2; color: #4A3D36">{{ v.data.kerdes }}</span>
@@ -79,7 +71,6 @@ lablecSzoveg: "A válaszok önismereti és edukációs céllal születnek, nem m
 <label style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #3B4539">Nemed<select name="nem" required class="mezo" style="padding: 0 12px"><option value="">Válassz…</option><option>Nő</option><option>Férfi</option><option>Egyéb / nem szeretném megadni</option></select></label>
 <label style="flex: 1 1 120px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #3B4539">Életkorod<input type="number" name="kor" required inputmode="numeric" min="16" max="99" placeholder="pl. 29" class="mezo"></label>
 </div>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #3B4539">Miről szól?<select name="tema" class="mezo" style="padding: 0 12px">{% for t in temak %}<option>{{ t }}</option>{% endfor %}</select></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #3B4539">A kérdésed<textarea name="kerdes" required rows="7" placeholder="Írd le a saját szavaiddal…" class="mezo"></textarea></label>
 <p style="font-size: 14px; color: #3F4A3D; background: #EEF2EA; border-radius: 12px; padding: 12px 14px">Tipp: ne írj bele neveket, helyszíneket vagy olyan részletet, amiből bárki felismerhetne téged vagy a másikat.</p>
 <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #3F4A3D"><input type="checkbox" name="hozzajarulas" value="igen" required style="width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #4F5B4D"><span>Tudomásul veszem, hogy a kérdésem név nélkül, a nemem és az életkorom feltüntetésével, nyilvánosan megjelenhet az oldalon a válasszal együtt. Az <a href="/adatkezeles/">adatkezelési tájékoztatót</a> megismertem.</span></label>

@@ -112,6 +112,7 @@ collections:
       - label: "Téma"
         name: tema
         widget: select
+        required: false
         options: ["Érzések és feldolgozás", "Kapcsolattartás az exszel", "Önbizalom, önértékelés", "Újrakezdés, új kapcsolat", "Egyéb"]
       - label: "A kérdező neme"
         name: nem

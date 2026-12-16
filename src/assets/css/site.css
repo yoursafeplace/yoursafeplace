@@ -61,4 +61,14 @@ details.kerdes:not([open]) .valasz-gomb .zar{display:none}
   [style*="padding: 28px 32px"]{padding:22px 20px!important}
   .vj-sor>figure{flex-basis:85%;min-width:0}
   .lablec{padding:32px 20px 28px}
+  .kep-doboz{display:flex;justify-content:center}
+  .kep-mobil-kicsi{max-width:230px!important}
+  .piktogramok{display:flex!important;flex-direction:column;max-width:330px!important}
+  .piktogramok>div{width:160px;gap:10px!important}
+  .piktogramok>div:nth-child(1){align-self:flex-start}
+  .piktogramok>div:nth-child(2){align-self:flex-end;margin-top:-28px}
+  .piktogramok>div:nth-child(3){align-self:flex-start;margin-top:-28px}
+  .piktogramok>div>div{width:76px!important;height:76px!important}
+  .piktogramok svg{width:38px;height:38px}
+  .piktogramok h3{font-size:22px!important}
 }
