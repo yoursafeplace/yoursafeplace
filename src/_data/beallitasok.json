@@ -3,7 +3,7 @@
   "beszelgetes": true,
   "esemenyek": false,
   "blog": false,
-  "kerdezz": true,
+  "kerdezz": false,
   "level": true,
   "rolam": true,
   "foglalas_nyitva": false,
