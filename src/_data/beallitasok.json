@@ -1,8 +1,8 @@
 {
   "kviz": true,
   "beszelgetes": true,
-  "esemenyek": true,
-  "blog": true,
+  "esemenyek": false,
+  "blog": false,
   "kerdezz": true,
   "rolam": true,
   "foglalo_link": ""
