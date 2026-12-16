@@ -1,5 +1,18 @@
 /* (Y)our safe place – apró interakciók */
 document.addEventListener("DOMContentLoaded", function () {
+  // Hamburger menü (telefonon)
+  var mg = document.querySelector(".menu-gomb");
+  if (mg) {
+    var fej = mg.closest(".fejlec");
+    var allit = function (nyitva) {
+      fej.classList.toggle("nyitva", nyitva);
+      mg.setAttribute("aria-expanded", nyitva ? "true" : "false");
+      mg.setAttribute("aria-label", nyitva ? "Menü bezárása" : "Menü megnyitása");
+    };
+    mg.addEventListener("click", function () { allit(!fej.classList.contains("nyitva")); });
+    fej.querySelectorAll(".fomenu a").forEach(function (a) { a.addEventListener("click", function () { allit(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") allit(false); });
+  }
   // Visszajelzések lapozása
   document.querySelectorAll("[data-vj]").forEach(function (btn) {
     btn.addEventListener("click", function () {

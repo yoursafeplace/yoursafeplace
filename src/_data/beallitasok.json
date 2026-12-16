@@ -4,6 +4,7 @@
   "esemenyek": false,
   "blog": false,
   "kerdezz": true,
+  "level": true,
   "rolam": true,
   "foglalo_link": ""
 }
