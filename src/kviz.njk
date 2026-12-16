@@ -1,0 +1,430 @@
+{% raw %}<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szakításfeldolgozó kvíz</title>
+<meta name="claude:search" content="Kitölthető online önismereti kvíz a szakítás feldolgozásának öt fázisáról: sokk és tagadás, harag, alkudozás, szomorúság és elfogadás, továbblépés. A kitöltő háttérkérdések után nyolc kérdésre válaszol, majd egy öt kőből álló ösvényen látja, melyik fázis a legerősebb nála. Meleg pasztell rózsaszín, krém és zsályazöld színvilág, elegáns talpas címbetű.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+/* VOICE: gyengéd, meleg, ítélkezésmentes – sok levegő, finom részletek
+   IDEA: egy csendes ösvény öt lépőkővel – a kitöltő megtalálja, hol áll most
+   PICTURE: öt pasztell kő egy hullámzó úton; az eredménynél a saját köve kiemelkedik
+   COLOUR and TYPE: krém alap, rózsaszín és zsálya, barna szöveg; Cormorant Garamond + Manrope
+   LAYOUT: egy nyugodt oszlop, kérdésenként egy képernyő, haladásjelző az ösvényen */
+:root{color-scheme:light;
+--bg:light-dark(#FFF8F4,#241D1B);--card:light-dark(#ffffff,#2f2724);--ink:light-dark(#4a3c35,#f3e8e1);--soft:light-dark(#7d6a60,#c9b6ab);
+--line:light-dark(#eadcd2,#4a3d38);--rose:light-dark(#FFD7DC,#6e4a4f);--peach:#F7C8B8;--mauve:#D9A7A0;--sage:#A7B39F;--olive:light-dark(#6f7d66,#b9c4b1);
+--brown:light-dark(#6B5B52,#e8dccf);--beige:light-dark(#E8DCCF,#3a302c);--pick:light-dark(#fbeceb,#3d302d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0;color:var(--brown)}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px max(5vw,16px) 0;display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px;letter-spacing:.02em}
+.top svg{width:22px;height:22px;flex:none}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 64px}
+.scr{display:none;animation:in .45s ease both}.scr.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.path{width:100%;height:auto;display:block;margin:0 0 28px}
+.path text{font:600 13px Manrope,sans-serif;fill:var(--soft)}
+.lead{font-size:17px;color:var(--soft);max-width:60ch;margin:14px 0 24px}
+.note{font-size:14px;color:var(--soft);background:var(--beige);border-radius:14px;padding:14px 16px;margin:0 0 28px}
+.btn{min-height:48px;padding:12px 26px;border-radius:999px;border:0;background:var(--brown);color:var(--bg);font-weight:600;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.ghost{min-height:48px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--soft)}
+</style>
+
+{% endraw %}{% set aktiv = "kviz" %}{% include "partials/fejlec.njk" %}{% raw %}
+
+<main class="wrap">
+
+<!-- Bevezető -->
+<section class="scr on" id="s-intro">
+<svg class="path" id="introPath" viewBox="0 0 640 200" role="img" aria-label="Öt lépőkő egy ösvényen: a szakításfeldolgozás öt fázisa"></svg>
+<h1 style="font-size:clamp(36px,6vw,52px)">Hol tartasz most a szakítás feldolgozásában?</h1>
+<p class="lead">Nyolc kérdés, nagyjából három perc.<br>A végén megtudhatod, hogy melyik fázis a legjellemzőbb a jelenlegi helyzetedre és mit tudsz kezdeni ezzel. Nincs jó vagy rossz válasz: nyomj rá arra, amit a legőszintébbnek érzel!</p>
+<p class="note">Ez egy önismereti kvíz, nem diagnosztikai vagy validált pszichológiai teszt, és nem helyettesíti a szakember segítségét. Ha nagyon nehéz most, kérj segítséget egy hozzád közel álló embertől vagy szakembertől.</p>
+<button class="btn" data-go="s-bg">Kezdjük</button>
+</section>
+
+<style>
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend{font-weight:600;margin-bottom:12px;color:var(--brown)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);transition:background .15s,border-color .15s}
+.chip input:checked+span{background:var(--rose);border-color:var(--mauve);font-weight:600}
+.chip input:focus-visible+span{outline:2px solid var(--olive);outline-offset:3px}
+.age{width:120px;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:30px}
+.err{color:#b4554a;font-size:14px;min-height:1.4em;margin:0}
+</style>
+
+<!-- Háttéradatok -->
+<section class="scr" id="s-bg">
+<form id="bgForm" novalidate>
+<fieldset><legend>Nemed</legend><div class="chips" id="gender"></div></fieldset>
+<fieldset><legend><label for="age">Életkorod</label></legend><input class="age" id="age" type="number" inputmode="numeric" min="14" max="99" placeholder="pl. 29"></fieldset>
+<fieldset><legend>Mikor történt a szakítás?</legend><div class="chips" id="when"></div></fieldset>
+<p class="err" id="bgErr" aria-live="polite"></p>
+<div class="row"><button type="button" class="ghost" data-go="s-intro">Vissza</button><button class="btn" type="submit">Tovább a kérdésekhez</button></div>
+</form>
+</section>
+
+<style>
+.prog{display:flex;gap:6px;margin-bottom:26px}
+.prog i{flex:1;height:6px;border-radius:9px;background:var(--line);transition:background .3s}
+.prog i.d{background:var(--mauve)}.prog i.c{background:var(--brown)}
+.qn{font-size:14px;color:var(--soft);margin:0 0 8px}
+.qt{font-size:clamp(28px,4.6vw,38px);margin-bottom:6px}
+.qh{font-size:14px;color:var(--soft);margin:0 0 4px}
+.opts{display:grid;gap:12px;margin-top:22px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;min-height:56px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;line-height:1.5;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--mauve);transform:translateY(-1px)}
+.opt[aria-pressed=true]{background:var(--pick);border-color:var(--mauve)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--beige);color:var(--brown)}
+.opt[aria-pressed=true] b{background:var(--mauve);color:#fff}
+.skip{margin-top:14px;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.skip[aria-pressed=true]{color:var(--brown);font-weight:600}
+</style>
+
+<!-- Kérdések -->
+<section class="scr" id="s-q">
+<div class="prog" id="prog"></div>
+<p class="qn" id="qn"></p>
+<h2 class="qt" id="qt"></h2>
+<p class="qh" id="qh"></p>
+<div class="opts" id="opts" role="group"></div>
+<div id="skipBox"></div>
+<div class="row"><button class="ghost" id="back">Vissza</button><button class="btn" id="next" disabled>Tovább</button></div>
+</section>
+
+<style>
+.rhead{font-size:clamp(34px,5.6vw,48px);margin-bottom:10px}
+.bars{display:grid;gap:14px;margin:26px 0 34px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:14px;border-radius:9px;background:var(--beige);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:9px;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.bar.hi{font-weight:700;color:var(--brown)}
+.cards{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--c);opacity:.45}
+.card .ph{font-size:clamp(30px,5vw,40px);margin-bottom:6px;position:relative;padding-right:40px}
+.card .sub{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:22px;line-height:1.3;color:var(--soft);margin:0 0 14px}
+.cta-in{margin:24px -22px -20px;padding:26px 22px 24px;background:color-mix(in srgb,var(--c) 32%,var(--card));border-top:1px solid var(--line);position:relative}
+.cta-in h3{font-size:clamp(26px,4vw,32px);margin-bottom:8px}
+.cta-in p{margin:0 0 18px}
+.cta-in .btn{text-align:left;line-height:1.35}
+.card .tag{font-size:13px;color:var(--soft);margin:0 0 10px;position:relative}
+.card p{margin:0 0 10px;position:relative}
+.card .tl{font-weight:700;color:var(--brown);margin:14px 0 4px}
+.card ul{margin:6px 0 0;padding-left:20px;position:relative}
+.card li{margin-bottom:6px}
+.after{margin-top:30px;padding:22px;border-radius:20px;background:var(--rose)}
+.after h3{font-size:26px;margin-bottom:6px}.after p{margin:0}
+details{margin-top:28px;font-size:14px;color:var(--soft)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;overflow-x:auto}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 3.2em}.bar .t{grid-column:1/-1;grid-row:2}}
+</style>
+
+<!-- Eredmény -->
+<section class="scr" id="s-res">
+<svg class="path" id="resPath" viewBox="0 0 640 200" role="img" aria-label="Az eredményed az öt fázis ösvényén"></svg>
+<p class="qn" id="rtype"></p>
+<p class="lead" id="rlead"></p>
+<div class="cards" id="cards" style="margin-top:18px"></div>
+<div class="after">
+<h3>Ne feledd</h3>
+<p>A feldolgozás nem egyenes út. Teljesen természetes, ha egyik nap közelebb érzed magad a továbblépéshez, a másikon pedig újra előjön a szomorúság vagy a düh. Az eredményed a mai napodról szól, nem rólad mint emberről.</p>
+</div>
+<style>
+.cta{margin-top:30px;padding:clamp(24px,4vw,36px);border-radius:24px;background:var(--brown);color:var(--bg);position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:var(--cc);opacity:.35}
+.cta h3{color:var(--bg);font-size:clamp(28px,4.4vw,36px);margin-bottom:10px;position:relative;z-index:1}
+.cta p{margin:0 0 20px;max-width:56ch;opacity:.9;position:relative;z-index:1}
+.cta .btn{background:var(--rose);color:#4a3c35;position:relative;z-index:1;text-align:left;line-height:1.35}
+.modal{position:fixed;inset:0;display:none;place-items:center;padding:16px;background:rgba(40,28,24,.45);z-index:10}
+.modal.on{display:grid;animation:in .3s ease both}
+.box{background:var(--bg);border-radius:24px;padding:clamp(24px,4vw,36px);width:min(100%,480px);max-height:calc(100dvh - 32px);overflow:auto;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.box h3{font-size:clamp(28px,4.4vw,34px);margin:0 30px 10px 0}
+.box p{margin:0 0 14px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;font-size:24px;cursor:pointer;color:var(--soft)}
+.fld{display:block;margin:0 0 14px;font-weight:600;font-size:15px;color:var(--brown)}
+.fld input{display:block;width:100%;margin-top:6px;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:400}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:4px 0 18px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#6B5B52}
+.small{font-size:13px;color:var(--soft);margin-top:12px!important;text-align:center}
+.box .btn{width:100%}
+.foot{max-width:720px;margin:0 auto;padding:0 max(5vw,16px) 36px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:18px}
+.lnk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit}
+.foot .lnk{min-height:44px}
+.pbox{width:min(100%,640px)}
+.pbox h4{font-family:Manrope,sans-serif;font-size:16px;color:var(--brown);margin:22px 0 8px}
+.pbox p,.pbox li{font-size:15px}.pbox ul{padding-left:20px;margin:0 0 12px}.pbox li{margin-bottom:6px}
+.pbox mark{background:var(--rose);color:inherit;padding:0 4px;border-radius:4px}
+.pbox a{color:var(--brown)}
+
+</style>
+<div class="row"><button class="ghost" id="restart">Újrakezdem</button></div>
+<details id="devBox" hidden><summary>Technikai adatok (fejlesztéshez)</summary>
+<pre id="dev"></pre>
+<button class="ghost" id="copy">Másolás</button>
+</details>
+</section>
+
+</main>
+{% endraw %}{% include "partials/lablec.njk" %}{% raw %}
+<div class="modal" id="pModal" role="dialog" aria-modal="true" aria-labelledby="pH" style="z-index:20">
+<div class="box pbox">
+<button class="x" id="pX" aria-label="Bezárás">×</button>
+<h3 id="pH">Adatkezelési tájékoztató</h3>
+<p class="small" style="text-align:left;margin:0 0 18px!important">Hatályos: 2026. december 11-től</p>
+
+<h4>1. Ki kezeli az adataidat?</h4>
+<p>A (Y)our safe place szakításfeldolgozó kvízt és a hozzá kapcsolódó értesítéseket üzemeltető adatkezelő:</p>
+<ul>
+<li>Név: <mark>[Adatkezelő neve]</mark></li>
+<li>Cím: <mark>[Székhely vagy levelezési cím]</mark></li>
+<li>E-mail: <mark>[Kapcsolattartási e-mail-cím]</mark></li>
+</ul>
+
+<h4>2. Milyen adatokat kezelünk, és miért?</h4>
+<p><b>a) A kvíz kitöltése</b></p>
+<ul>
+<li><b>Adatok:</b> nemed, életkorod, a szakítás óta eltelt idő, a nyolc kérdésre adott válaszaid, valamint a kiszámolt pontszámok és az eredményed.</li>
+<li><b>Nem kérjük</b> a nevedet vagy az e-mail-címedet, és a válaszaidat nem kapcsoljuk össze veled.</li>
+<li><b>Cél:</b> az eredményed kiszámítása, a kvíz fejlesztése és összesített, név nélküli statisztikák készítése.</li>
+<li><b>Jogalap:</b> az adatkezelő jogos érdeke a kvíz fejlesztéséhez (GDPR 6. cikk (1) bekezdés f) pont). Ez ellen bármikor tiltakozhatsz.</li>
+<li><b>Megőrzés:</b> legfeljebb <mark>[2 év]</mark>, ezután töröljük az adatokat.</li>
+</ul>
+<p>Mivel a válaszok név nélkül érkeznek, utólag általában nem tudjuk őket egyértelműen hozzád kötni.</p>
+
+<p><b>b) Feliratkozás az értesítésekre</b></p>
+<ul>
+<li><b>Adatok:</b> keresztneved, e-mail-címed, a hozzájárulásod ténye és időpontja, valamint a kvízben kapott fázis.</li>
+<li><b>Cél:</b> értesítés a programokról, workshopokról és közösségi alkalmakról; a kapott fázis alapján hozzád illő tartalmak küldése.</li>
+<li><b>Jogalap:</b> a hozzájárulásod (GDPR 6. cikk (1) bekezdés a) pont). A hozzájárulást bármikor visszavonhatod a levelek alján található leiratkozó linkkel vagy egy e-maillel. A visszavonás nem érinti a korábbi adatkezelés jogszerűségét.</li>
+<li><b>Megőrzés:</b> amíg le nem iratkozol.</li>
+<li><b>Életkor:</b> feliratkozni 16 éves kortól lehet.</li>
+</ul>
+
+<h4>3. Kik férhetnek hozzá az adataidhoz?</h4>
+<p>Az adataidat nem adjuk el, és nem adjuk át harmadik félnek marketingcélra. Az oldal működéséhez az alábbi szolgáltatókat (adatfeldolgozókat) vesszük igénybe:</p>
+<ul>
+<li><b>Netlify, Inc.</b> (USA) – tárhely és az űrlapok fogadása. Az Európai Unión kívülre történő adattovábbítás megfelelő garanciák mellett történik (például az EU–USA adatvédelmi keretrendszer vagy általános szerződési feltételek alapján).</li>
+<li><b>Google</b> – a betűtípusok (Google Fonts) betöltése. Ilyenkor a böngésződ IP-címe a Google-hoz kerülhet.</li>
+<li><mark>[Hírlevélküldő szolgáltató neve]</mark> – a feliratkozók listájának kezelése és a levelek kiküldése.</li>
+</ul>
+
+<h4>4. Sütik</h4>
+<p>Az oldal nem használ sütiket és követőkódokat.</p>
+
+<h4>5. Adatbiztonság</h4>
+<p>Az oldal titkosított (HTTPS) kapcsolaton keresztül működik, és az adatokhoz csak az adatkezelő fér hozzá.</p>
+
+<h4>6. Milyen jogaid vannak?</h4>
+<p>Kérheted, hogy hozzáférj az adataidhoz, kijavítsuk, töröljük vagy korlátozzuk a kezelésüket, illetve hogy géppel olvasható formában kiadjuk őket. Tiltakozhatsz az adatkezelés ellen, és a hozzájárulásodat bármikor visszavonhatod. Kérésedet a <mark>[Kapcsolattartási e-mail-cím]</mark> címre küldheted, és legfeljebb egy hónapon belül válaszolunk.</p>
+
+<h4>7. Hová fordulhatsz panasszal?</h4>
+<p>Ha úgy érzed, hogy megsértettük az adatvédelmi jogaidat, panaszt tehetsz a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (NAIH):</p>
+<ul>
+<li>Cím: 1055 Budapest, Falk Miksa utca 9–11.</li>
+<li>Postacím: 1363 Budapest, Pf. 9.</li>
+<li>Telefon: +36 1 391 1400</li>
+<li>E-mail: ugyfelszolgalat@naih.hu · Honlap: <a href="https://naih.hu" target="_blank" rel="noopener">naih.hu</a></li>
+</ul>
+<p>Jogaid megsértése esetén bírósághoz is fordulhatsz; a pert a lakóhelyed szerinti törvényszék előtt is megindíthatod.</p>
+<button class="btn" id="pOk" style="margin-top:10px">Bezárás</button>
+</div>
+</div>
+<!-- Netlify Forms: rejtett űrlapok, hogy a Netlify felismerje a mezőket -->
+<form name="kviz-valaszok" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nem"><input name="eletkor"><input name="szakitas_ota"><input name="q1"><input name="q2"><input name="q3"><input name="q4"><input name="q5"><input name="q6"><input name="q7"><input name="q8"><input name="eredmeny_tipus"><input name="fazisok"><input name="score_f1"><input name="score_f2"><input name="score_f3"><input name="score_f4"><input name="score_f5"></form>
+<form name="feliratkozas" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="keresztnev"><input name="email"><input name="hozzajarulas"><input name="fazis"></form>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mH">
+<div class="box">
+<button class="x" id="mX" aria-label="Bezárás">×</button>
+<div id="mForm">
+<h3 id="mH">Tegyél egy apró lépést önmagadért!</h3>
+<p>Egy olyan közösséget építek, ahol minden érzésnek helye van. Önismereti programokkal, közös élményekkel, workshopokkal és támogató találkozásokkal szeretnélek segíteni ezen a nehéz úton.</p>
+<p><b>Értesülj az elsők között a hozzád illő programokról!</b></p>
+<form id="sub" novalidate>
+<label class="fld">Keresztneved<input id="fn" autocomplete="given-name"></label>
+<label class="fld">E-mail-címed<input id="em" type="email" autocomplete="email"></label>
+<label class="chk"><input type="checkbox" id="ok"><span>Hozzájárulok, hogy e-mailben értesítést kapjak a programokról. Az <button type="button" class="lnk openP">adatkezelési tájékoztatót</button> megismertem.</span></label>
+<p class="err" id="mErr" aria-live="polite"></p>
+<button class="btn" type="submit">Szeretnék értesítést kapni!</button>
+<p class="small">Semmi kötelezettség. Bármikor leiratkozhatsz.</p>
+</form>
+</div>
+<div id="mDone" hidden>
+<h3 id="dH"></h3>
+<p id="dP"></p>
+<button class="btn" id="mOk">Rendben</button>
+</div>
+</div>
+</div>
+
+
+<script>
+{
+const PH=[
+ {n:'Sokk és tagadás',c:'#C9A89A',s:'Még nehéz elhinni, ami történt.',
+  d:'Most még minden friss és valószerűtlen. Sokan ilyenkor úgy élik meg, mintha a szakítás csak egy rossz álom vagy átmeneti szünet lenne.',
+  t:['Engedd meg magadnak, hogy ne érts mindent azonnal.','Figyelj az alapokra: alvás, evés, egy rövid séta naponta.','Mondd ki valakinek hangosan, ami történt – ez segít valóssá tenni.']},
+ {n:'Harag',c:'#F7C8B8',s:'A fájdalom most dühként jön elő.',
+  d:'Az a szemétláda! 🤬 A düh gyakran a sérülés hangja: azt jelzi, hogy valami fontos sérült benned. Nem vagy rossz ember attól, hogy haragszol – keresd meg, hogyan tudod megélni ezt az érzést is!',
+  t:['Írd le egy levélbe mindazt, amit mondanál az exednek – de ne küldd el.','Mozgasd ki magadból: futás, tánc, bármi, ami jól kifáraszt.','Mielőtt írnál neki, várj 24 órát (és beszélj erről az ötletről valakivel, akiben megbízol).']},
+ {n:'Alkudozás',c:'#FFD7DC',s:'Keresed a kiskaput, a „mi lett volna, ha”-t.',
+  d:'Ebben a fázisban az elme újra és újra végigjátssza, mit lehetett volna másképp csinálni, és él a remény, hogy még helyrehozható. Ez a veszteség elleni küzdelem egy formája, ami teljesen természetes.',
+  t:['Vedd észre, amikor a „mi lett volna, ha” gondolatkörbe kerülsz.','Írd le a kapcsolat valós nehézségeit is, ne csak a szép pillanatokat.','Csökkentsd az olyan helyzeteket, amelyek táplálják a várakozást (pl. a profilja nézegetése).']},
+ {n:'Szomorúság és elfogadás',c:'#D9A7A0',s:'Fáj, de már érted, miért ért véget.',
+  d:'A szomorúság itt már nem a tagadással vagy a harccal keveredik: kezded elfogadni, hogy a kapcsolat véget ért. Ez nehéz, mégis fontos lépés – a gyász az, amin keresztül a lezárás megtörténik.',
+  t:['Adj helyet a sírásnak és a csendes napoknak is.','Keress kapcsolódást: egy barát, egy közösség, egy beszélgetés.','Kezdj el egy naplót arról, mit adott és mit vett el ez a kapcsolat!']},
+ {n:'Továbblépés',c:'#A7B39F',s:'A figyelmed egyre inkább a saját életedé.',
+  d:'Nagyon jó úton vagy 🤍 A szakítás már nem tölti ki a napjaidat. Inkább az foglalkoztat, ki vagy most, mit tanultál, és mit szeretnél a jövőben. A régi érzések néha még visszatérhetnek: ez nem visszaesés, hanem a folyamat része. Itt az idő újra felfedezni önmagadat!',
+  t:['Gondold végig, mit vinnél magaddal ebből a kapcsolatból a következőbe.','Tűzz ki egy kis célt, ami csak a tiéd.','Ünnepeld meg, milyen utat tettél meg.']}
+];
+const CTA=[['Nem kell most mindenre tudnod a választ.', 'Ha úgy érzed, hogy összedőlt körülötted minden, sokat jelenthet egy olyan közeg, ahol megértik, min mész keresztül.', 'Jó lenne egy hely, ahol megértenek!'], ['Az érzéseidnek itt is van helye.', 'Nem kell elnyomnod a dühödet, és nem kell úgy tenned, mintha minden rendben lenne. Lehet helye annak is, ami most benned van.', 'Szeretném feldolgozni, ami bennem van!'], ['Mi lenne, ha most egy kicsit magadra figyelnél?', 'Talán még mindig azon gondolkodsz, hogyan lehetne helyrehozni a kapcsolatotokat. Közben viszont te is megérdemled a figyelmet és a törődést.', 'Szeretnék újra magamra figyelni!'], ['Nem kell egyedül végigmenned ezen.', 'Attól, hogy már elfogadtad a történteket, még fájhatnak. Jó érzés lehet olyan emberekkel találkozni, akik hasonló dolgokon mennek keresztül.', 'Szeretnék egy támogató közösséghez tartozni!'], ['Most kezdődhet valami új.', 'Itt az ideje, hogy újra felfedezd, ki vagy, mi okoz örömet, és milyen életet szeretnél teremteni magadnak.', 'Készen állok, hogy újra felfedezzem önmagam!']];
+const BG={g:['nő','férfi'],w:['Kevesebb mint 1 hete','1–2 hete','3–4 hete','1–3 hónapja','3–6 hónapja','6–12 hónapja','Több mint 1 éve']};
+const Q=[
+ {t:'Milyen gyakran jut eszedbe az exed?',o:['Szinte folyamatosan, mindenről ő jut eszembe.','Naponta többször, akár teljesen váratlan helyzetekben is.','Naponta néhányszor, de már vannak hosszabb időszakok, amikor nem gondolok rá.','Ritkábban, inkább bizonyos helyzetek, helyek vagy emlékek idézik fel.','Már csak nagyon ritkán jut eszembe.'],
+  m:['1,1,1,1,0','1,1,1,1,0','0,0,0,1,1','0,0,0,1,2','0,0,0,0,2']},
+ {t:'Amikor a szakításra gondolsz, melyik érzés áll hozzád most a legközelebb?',o:['Teljesen össze vagyok zavarodva. Néha még azt sem tudom elhinni, hogy ez tényleg megtörtént.','Rettentően dühös vagyok, legszívesebben jól képen vágnám azt a patkányt.','Talán ha változtattunk volna valamin, akkor működhetne még mindig.','Szomorú vagyok, de tényleg nem működött.','Inkább már a jövő foglalkoztat.'],
+  m:['3,0,0,1,0','0,3,0,0,0','0,0,3,0,0','0,0,0,3,1','0,0,0,0,3']},
+ {t:'Mennyire tartod a kapcsolatot az exeddel?',h:'A szükséges kapcsolattartáson (pl. közös gyermek, munkahely, pénzügyek) kívül.',o:['Szinte mindennap beszélünk, és még mindig részei vagyunk egymás életének.','Gyakran késztetést érzek arra, hogy írjak neki, vagy folyamatosan várom, hogy ő keressen.','Időnként még beszélünk, de már jóval ritkábban, mint korábban.','Már nem igazán beszélünk, de még rendszeresen megnézem a közösségi oldalait, hogy tudjam, mi történik vele.','Nem keresem, és már nem is érzem szükségét annak, hogy tudjam, mi történik vele.'],
+  m:['1,0,1,0,0','1,0,2,1,0','0,0,0,0,0','1,1,1,1,0','0,0,0,1,2']},
+ {t:'Mennyire hiszel még abban, hogy újra együtt lehettek?',o:['Ez csak átmeneti állapot, hiszem, hogy újra együtt leszünk.','Szeretném, ha rájönne, hogy mit veszített, és vissza akarna kapni.','Ha mindketten változtatnánk bizonyos dolgokon, még működhetne a kapcsolatunk.','Néha még vágyom rá, hogy újra együtt legyünk, de legbelül tudom, hogy nem működne.','Már nem szeretnék újra együtt lenni vele. Nélküle képzelem el a jövőmet.'],
+  m:['3,0,1,0,0','0,2,2,0,0','0,0,3,0,0','0,0,1,3,0','0,0,0,1,3']},
+ {t:'Mennyire foglalkoztat, hogy miért ért véget a kapcsolatotok?',o:['Folyamatosan keresem a válaszokat. Egyszerűen nem értem, hogyan történhetett ez meg.','Újra és újra végiggondolom, hogyan tehette ezt velem.','Sokat gondolkodom azon, hogy mit csinálhattam volna másképp, hogy ne így alakuljon.','Nagyjából értem, miért lett vége, de még fáj.','Már nem keresem a válaszokat. Inkább azzal foglalkozom, hogy mit tanulhatok ebből a kapcsolatból.'],
+  m:['3,0,1,0,0','0,3,0,0,0','0,0,2,1,0','0,0,0,3,0','0,0,0,1,3']},
+ {t:'Mi a helyzet a telefonodon lévő közös képeitekkel?',o:['Még minden képünk megvan. Egyelőre elképzelni sem tudom, hogy letöröljem őket.','Dühömben legszívesebben az összeset letörölném, vagy már meg is tettem.','Még tartogatom őket, és gyakran visszanézem, reménykedve abban, hogy lesznek még közös képeink.','Még megvannak, de már kerülöm a nézegetésüket, mert elszomorítanak.','Már nem foglalkoztatnak. Vagy letöröltem őket, vagy még ott vannak a telefonomban, de eszembe sem jutnak.'],
+  m:['2,0,1,1,0','0,3,0,0,0','1,0,3,0,0','0,0,0,3,0','0,0,0,0,3']},
+ {t:'Mit éreznél, ha megtudnád, hogy az exednek új párja van?',o:['Nem tudnám elhinni. Hogy lehet, hogy már valaki mással van, amikor nemrég még együtt voltunk?','Rettentően dühös lennék. Ennyit jelentettem neki, hogy ilyen könnyen lecserél?','Reménykednék abban, hogy ez csak egy átmeneti kapcsolat, és előbb-utóbb rájön, hogy velem szeretne lenni.','Nagyon rosszul esne, de tudom, hogy már mindketten szabadon alakíthatjuk az életünket.','Nem igazán foglalkoztatna. Már én is a saját életemre és a jövőmre koncentrálok.'],
+  m:['3,0,0,1,0','0,3,0,1,0','1,0,3,0,0','0,0,0,3,1','0,0,0,0,3']},
+ {t:'Milyen szakítással kapcsolatos videókat nézel?',o:['„5 jel, hogy a szakításotok nem végleges.”','„Hogyan érd el, hogy az exed megbánja, hogy elhagyott?”','„Hogyan manifesztáld be, hogy rád írjon az exed?”','„Hogyan engedd el azt, akit még mindig szeretsz?”','„Hogyan építsd fel önmagad és kezdj új életet a szakítás után?”'],
+  m:['2,0,1,0,0','0,2,1,0,0','1,0,2,0,0','0,0,0,2,0','0,0,0,1,2']}
+].map(q=>({...q,m:q.m.map(s=>s.split(',').map(Number))}));
+const L='ABCDE';
+const st={bg:{},ans:Array(Q.length).fill(null),i:0};
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo({top:0,behavior:'smooth'})};
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+
+/* Ösvény rajz */
+const LB=[['Sokk és','tagadás'],['Harag'],['Alkudozás'],['Szomorúság','és elfogadás'],['Továbblépés']];
+function path(svg,hl,big){
+ const xs=[64,192,320,448,576],ys=[110,74,100,64,92];
+ let h=`<path d="M10 130 C 120 50, 200 140, 320 90 S 520 40, 630 100" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+ xs.forEach((x,k)=>{const on=hl?hl.includes(k):true,r=big===k?40:on&&hl?30:22,y=ys[k]-(hl&&on?6:0),dim=hl&&!on;
+  h+=`<ellipse cx="${x}" cy="${ys[k]+r*.8}" rx="${r*.9}" ry="5" fill="var(--line)" opacity=".7"/>
+  ${big===k?`<circle cx="${x}" cy="${y}" r="${r+9}" fill="none" stroke="${PH[k].c}" stroke-width="2" opacity=".7"/>`:''}
+  <circle cx="${x}" cy="${y}" r="${r}" fill="${PH[k].c}" opacity="${dim?.3:1}"/>
+  <ellipse cx="${x-r*.3}" cy="${y-r*.35}" rx="${r*.38}" ry="${r*.2}" fill="#fff" opacity=".45"/>
+  <text x="${x}" y="172" text-anchor="middle" opacity="${dim?.45:1}" style="${hl&&on?'fill:var(--brown);font-weight:700':''}">${LB[k].map((l,j)=>`<tspan x="${x}" dy="${j?16:0}">${l}</tspan>`).join('')}</text>`});
+ svg.innerHTML=h;
+}
+path($('introPath'));
+
+/* Háttérkérdések */
+const chips=(el,name,arr)=>el.innerHTML=arr.map((v,k)=>`<label class="chip"><input type="radio" name="${name}" value="${k}"><span>${v}</span></label>`).join('');
+chips($('gender'),'g',BG.g.map(s=>s[0].toUpperCase()+s.slice(1)));chips($('when'),'w',BG.w);
+$('bgForm').addEventListener('submit',e=>{e.preventDefault();
+ const g=document.querySelector('[name=g]:checked'),w=document.querySelector('[name=w]:checked'),a=parseInt($('age').value,10);
+ if(!g||!w||!(a>=14&&a<=99)){$('bgErr').textContent='Kérlek, add meg a nemed, az életkorod (számmal) és a szakítás idejét.';return}
+ $('bgErr').textContent='';st.bg={nem:BG.g[g.value],eletkor:a,szakitas_ota:BG.w[w.value]};st.i=0;renderQ();show('s-q')});
+
+/* Kérdések */
+function renderQ(){
+ const q=Q[st.i],a=st.ans[st.i];
+ $('prog').innerHTML=Q.map((_,k)=>`<i class="${k<st.i?'d':k===st.i?'c':''}"></i>`).join('');
+ $('qn').textContent=`${st.i+1}. kérdés / ${Q.length}`;$('qt').textContent=q.t;$('qh').textContent=q.h||'';
+ $('opts').innerHTML=q.o.map((o,k)=>`<button class="opt" data-k="${k}" aria-pressed="${a===k}"><b>${L[k]}</b><span>${o}</span></button>`).join('');
+ $('skipBox').innerHTML=q.skip?`<button class="skip" aria-pressed="${a==='SKIP'}">Egyik sem illik rám, kihagyom ezt a kérdést</button>`:'';
+ $('next').disabled=a===null;$('next').textContent=st.i===Q.length-1?'Megnézem az eredményem':'Tovább';
+}
+function pick(v){st.ans[st.i]=v;renderQ();setTimeout(next,260)}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.k)});
+$('skipBox').addEventListener('click',e=>{if(e.target.closest('.skip'))pick('SKIP')});
+function next(){if(st.ans[st.i]===null)return;if(st.i<Q.length-1){st.i++;renderQ()}else result()}
+$('next').addEventListener('click',next);
+$('back').addEventListener('click',()=>{if(st.i>0){st.i--;renderQ()}else show('s-bg')});
+
+/* Számítás – a specifikáció 3.2 és 4.1 pontja szerint */
+function score(ans){
+ const act=Q.map((q,k)=>k).filter(k=>ans[k]!=='SKIP');
+ const total=[0,1,2,3,4].map(f=>act.reduce((s,k)=>s+Q[k].m[ans[k]][f],0));
+ const maximum=[0,1,2,3,4].map(f=>act.reduce((s,k)=>s+Math.max(...Q[k].m.map(r=>r[f])),0));
+ const sc=total.map((t,f)=>maximum[f]?100*t/maximum[f]:0);
+ const ranked=[0,1,2,3,4].sort((a,b)=>sc[b]-sc[a]||a-b);
+ const gap=sc[ranked[0]]-sc[ranked[1]];
+ const type=gap>10?'dominant':'mixed';
+ const shown=type==='dominant'?[ranked[0]]:ranked.filter(f=>sc[ranked[0]]-sc[f]<=10);
+ return {total,maximum,score:sc,ranked,gap,type,shown};
+}
+
+const send=(name,data)=>fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':name,...data}).toString()}).then(r=>{if(!r.ok)throw new Error(r.status)});
+let lastPhase='';
+function result(){
+ const r=score(st.ans),P=r.shown.map(f=>PH[f]);
+ path($('resPath'),r.shown,r.type==='mixed'?-1:r.ranked[0]);
+ $('rlead').hidden=r.type==='dominant';
+ if(r.type==='dominant'){$('rtype').textContent='A legerősebb fázisod'}
+
+ else{$('rtype').textContent='Kevert eredmény';$('rlead').textContent='A válaszaid több fázishoz is hasonlóan kapcsolódnak. Ez nagyon gyakori: az érzések nem sorban követik egymást, hanem keverednek és visszatérnek.'}
+ const top=r.ranked[0],c=CTA[top];
+ const ctaHtml=`<div class="cta-in"><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn ctaB">${c[2]}</button></div>`;
+ $('cards').innerHTML=r.shown.map((f,j)=>`<article class="card" style="--c:${PH[f].c}"><h2 class="ph">${PH[f].n} <span style="white-space:nowrap">– ${f+1}. fázis</span></h2><p class="sub">${PH[f].s}</p><p>${PH[f].d}</p><p class="tl">Tippek:</p><ul>${PH[f].t.map(x=>`<li>${x}</li>`).join('')}</ul>${f===top?ctaHtml:''}</article>`).join('');
+ const out={hatter:st.bg,valaszok:Object.fromEntries(st.ans.map((a,k)=>[`Q${k+1}`,a==='SKIP'?'SKIP':L[a]])),total:r.total,maximum:r.maximum,
+  score:r.score.map(x=>+x.toFixed(2)),rangsor:r.ranked.map(f=>`F${f+1}`),gap:+r.gap.toFixed(2),tipus:r.type,megjelenitett:r.shown.map(f=>`F${f+1}`)};
+ $('dev').textContent=JSON.stringify(out,null,1);
+ $('devBox').hidden=location.hash!=='#teszt';
+ lastPhase=r.shown.map(f=>PH[f].n).join(', ');
+ const d={nem:st.bg.nem,eletkor:String(st.bg.eletkor),szakitas_ota:st.bg.szakitas_ota,eredmeny_tipus:r.type==='dominant'?'egy fázis':'kevert',fazisok:lastPhase};
+ st.ans.forEach((a,k)=>d['q'+(k+1)]=L[a]);r.score.forEach((s,f)=>d['score_f'+(f+1)]=s.toFixed(1));
+ send('kviz-valaszok',d).catch(()=>{});
+ show('s-res');
+}
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('dev').textContent);e.target.textContent='Kimásolva'}catch(_){e.target.textContent='Nem sikerült másolni'}});
+$('restart').addEventListener('click',()=>{st.ans.fill(null);st.i=0;$('bgForm').reset();path($('introPath'));show('s-intro')});
+const M=$('modal');let last=null;
+const openM=()=>{last=document.activeElement;$('mForm').hidden=false;$('mDone').hidden=true;$('mErr').textContent='';M.classList.add('on');setTimeout(()=>$('fn').focus(),50)};
+const closeM=()=>{M.classList.remove('on');last&&last.focus()};
+$('cards').addEventListener('click',e=>{if(e.target.closest('.ctaB'))openM()});$('mX').addEventListener('click',closeM);$('mOk').addEventListener('click',closeM);
+M.addEventListener('click',e=>{if(e.target===M)closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('on'))closeM()});
+$('sub').addEventListener('submit',e=>{e.preventDefault();
+ const fn=$('fn').value.trim(),em=$('em').value.trim();
+ if(!fn){$('mErr').textContent='Kérlek, add meg a keresztneved.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('mErr').textContent='Kérlek, adj meg egy érvényes e-mail-címet.';return}
+ if(!$('ok').checked){$('mErr').textContent='A feliratkozáshoz be kell jelölnöd a hozzájárulást.';return}
+ const btn=e.submitter||$('sub').querySelector('.btn');btn.disabled=true;btn.textContent='Küldés…';
+ const done=(t,p)=>{$('dH').textContent=t;$('dP').textContent=p;$('mForm').hidden=true;$('mDone').hidden=false;$('mOk').focus();btn.disabled=false;btn.textContent='Szeretnék értesítést kapni!'};
+ send('feliratkozas',{keresztnev:fn,email:em,hozzajarulas:'igen',fazis:lastPhase})
+  .then(()=>{done(`Köszönöm, ${fn}! 🤍`,'Sikeresen feliratkoztál. Hamarosan jelentkezem a hozzád illő programokkal.');$('sub').reset()})
+  .catch(()=>done('Ez most nem sikerült','Valami hiba történt a küldés közben. Kérlek, próbáld újra egy kicsit később.'))});
+const PM=$('pModal');let pLast=null;
+const openP=()=>{pLast=document.activeElement;PM.classList.add('on');PM.querySelector('.box').scrollTop=0;setTimeout(()=>$('pX').focus(),50)};
+const closeP=()=>{PM.classList.remove('on');pLast&&pLast.focus()};
+document.addEventListener('click',e=>{if(e.target.closest('.openP')){e.preventDefault();openP()}});
+$('pX').addEventListener('click',closeP);$('pOk').addEventListener('click',closeP);PM.addEventListener('click',e=>{if(e.target===PM)closeP()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PM.classList.contains('on')){e.stopImmediatePropagation();closeP()}},true);
+window.__score=score;
+}
+</script>
+</body>
+</html>
+{% endraw %}

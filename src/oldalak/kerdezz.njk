@@ -1,0 +1,118 @@
+---
+layout: layouts/alap.njk
+title: Kérdezz tőlem
+oldal: kerdezz
+aktiv: kerdezz
+lablecSzoveg: "A válaszok önismereti és edukációs céllal születnek, nem minősülnek pszichológiai tanácsadásnak vagy pszichoterápiának, és nem helyettesítik a szakember segítségét."
+---
+{%- set temak = ["Érzések és feldolgozás", "Kapcsolattartás az exszel", "Önbizalom, önértékelés", "Újrakezdés, új kapcsolat", "Egyéb"] -%}
+<section style="max-width: 900px; margin: 0 auto; padding: 48px 32px 56px; display: flex; flex-direction: column; gap: 20px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E7A6B">Kérdezz tőlem · névtelenül</p>
+<h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 60px; line-height: 1.05; color: #4A3D36">Ami nem hagy nyugodni, <i style="color: #A0675F">azt itt kimondhatod.</i></h1>
+<p style="font-size: 19px; color: #5A4C44; max-width: 680px">Itt bárki névtelenül kérdezhet tőlem arról, ami a szakítás óta foglalkoztatja, én pedig itt, az oldalon válaszolok. Olvass bele mások kérdéseibe – lehet, hogy épp a te kérdésedre is ott a válasz.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center">
+<a href="#kerdes-form" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Felteszem a kérdésem</a>
+<span style="font-size: 15px; color: #6B5B52">Név és e-mail-cím nélkül, regisztráció nélkül.</span>
+</div>
+</section>
+
+<section id="kerdesek" style="background: #F4ECE4; padding: 72px 32px 88px">
+<div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E7A6B">Kérdések és válaszok</p>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 46px; line-height: 1.1; color: #4A3D36">Amit mások kérdeztek</h2>
+</div>
+{% if collections.valaszok.length %}
+<div role="group" aria-label="Szűrés téma szerint" class="szuro" data-cel="#valasz-lista" style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" data-tema="" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #4A3D36; background: #4A3D36; color: #FFF8F4; font-size: 15px; font-weight: 600; cursor: pointer">Összes</button>
+{%- for t in temak %}
+<button type="button" data-tema="{{ t }}" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #E0D0C2; background: #FFF8F4; color: #4A3D36; font-size: 15px; font-weight: 600; cursor: pointer">{{ t }}</button>
+{%- endfor %}
+</div>
+<div id="valasz-lista" style="display: flex; flex-direction: column; gap: 16px">
+{%- for v in collections.valaszok %}
+<details class="kerdes" data-tema="{{ v.data.tema }}"{% if loop.first %} open{% endif %} style="background: #FFF8F4; border-radius: 22px; padding: 28px 32px">
+<summary style="display: flex; flex-direction: column; gap: 14px">
+<span style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px">
+<span style="padding: 4px 12px; border-radius: 999px; background: #FBEAEC; color: #7A4F49; font-weight: 600">{{ v.data.tema }}</span>
+<span style="color: #6B5B52">Névtelen{% if v.data.nem %} · {{ v.data.nem }}{% endif %}{% if v.data.kor %}, {{ v.data.kor }} éves{% endif %} · {{ v.date | datum }}</span>
+</span>
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; line-height: 1.2; color: #4A3D36">{{ v.data.kerdes }}</span>
+<span class="valasz-gomb" style="align-self: flex-start; color: #4F5B4D; font-size: 15px; font-weight: 600; text-decoration: underline; min-height: 28px"><span class="nyit">Elolvasom a választ</span><span class="zar">Válasz elrejtése</span></span>
+</summary>
+<div style="margin-top: 14px; background: #DDE3D8; border-radius: 18px; padding: 22px 24px; display: flex; gap: 14px; align-items: flex-start">
+<div aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 22px">G</div>
+<div class="tartalom" style="display: flex; flex-direction: column; gap: 6px">
+<p style="font-size: 14px; font-weight: 600; color: #3B4539; margin: 0">Gigi válasza</p>
+{{ v.content | safe }}
+</div>
+</div>
+</details>
+{%- endfor %}
+</div>
+{% else %}
+<p style="color: #5A4C44">Az első válaszok hamarosan megjelennek itt. Tedd fel bátran a kérdésed lent!</p>
+{% endif %}
+</div>
+</section>
+
+<section id="kerdes-form" style="padding: 96px 32px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E7A6B">Most rajtad a sor</p>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 46px; line-height: 1.1; color: #4A3D36">Írd meg, ami foglalkoztat</h2>
+<p style="font-size: 18px; color: #5A4C44">Nincs buta kérdés, és nem kell szépen megfogalmaznod. A kérdésed név nélkül jelenik meg a válaszommal együtt, így másoknak is segíthet.</p>
+<div style="display: flex; flex-direction: column; gap: 14px; margin-top: 8px">
+<h3 style="font-size: 19px; font-weight: 600; color: #4A3D36">Így működik:</h3>
+<div style="display: flex; gap: 16px; align-items: flex-start"><p style="font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1; color: #A0675F; flex: none; width: 40px">01</p><p style="color: #5A4C44"><b style="color: #4A3D36">Megírod a kérdésed</b> – nem kell nevet, e-mail-címet vagy regisztrációt megadnod.</p></div>
+<div style="display: flex; gap: 16px; align-items: flex-start"><p style="font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1; color: #A0675F; flex: none; width: 40px">02</p><p style="color: #5A4C44"><b style="color: #4A3D36">Elolvasom</b> – ha szükséges, kiveszem belőle a felismerhető részleteket.</p></div>
+<div style="display: flex; gap: 16px; align-items: flex-start"><p style="font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1; color: #A0675F; flex: none; width: 40px">03</p><p style="color: #5A4C44"><b style="color: #4A3D36">Itt válaszolok</b> – a kérdés és a válaszom név nélkül jelenik meg fent, a többi kérdés között.</p></div>
+</div>
+</div>
+
+<div style="flex: 1 1 460px; min-width: 0; background: #DDE3D8; border-radius: 32px; padding: 44px 40px">
+<form name="kerdes" method="POST" action="/koszonjuk-kerdes/" data-netlify="true" netlify-honeypot="bot-field" style="display: flex; flex-direction: column; gap: 18px">
+<input type="hidden" name="form-name" value="kerdes">
+<p class="rejtett"><label>Ne töltsd ki: <input name="bot-field"></label></p>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 36px; line-height: 1.1; color: #3B4539">Tedd fel a kérdésed</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<label style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #3B4539">Nemed<select name="nem" required class="mezo" style="padding: 0 12px"><option value="">Válassz…</option><option>Nő</option><option>Férfi</option><option>Egyéb / nem szeretném megadni</option></select></label>
+<label style="flex: 1 1 120px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #3B4539">Életkorod<input type="number" name="kor" required inputmode="numeric" min="16" max="99" placeholder="pl. 29" class="mezo"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #3B4539">Miről szól?<select name="tema" class="mezo" style="padding: 0 12px">{% for t in temak %}<option>{{ t }}</option>{% endfor %}</select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #3B4539">A kérdésed<textarea name="kerdes" required rows="7" placeholder="Írd le a saját szavaiddal…" class="mezo"></textarea></label>
+<p style="font-size: 14px; color: #3F4A3D; background: #EEF2EA; border-radius: 12px; padding: 12px 14px">Tipp: ne írj bele neveket, helyszíneket vagy olyan részletet, amiből bárki felismerhetne téged vagy a másikat.</p>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #3F4A3D"><input type="checkbox" name="hozzajarulas" value="igen" required style="width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #4F5B4D"><span>Tudomásul veszem, hogy a kérdésem név nélkül, a nemem és az életkorom feltüntetésével, nyilvánosan megjelenhet az oldalon a válasszal együtt. Az <a href="/adatkezeles/">adatkezelési tájékoztatót</a> megismertem.</span></label>
+<button type="submit" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 0; background: #4F5B4D; color: #FFF8F4; font-weight: 600; cursor: pointer">Névtelenül elküldöm</button>
+</form>
+</div>
+</div>
+</section>
+
+<section style="background: #F4ECE4; padding: 88px 32px; margin-top: 72px">
+<div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 44px; color: #4A3D36">Jó tudni</h2>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid #E0D0C2">
+<h3 style="font-size: 19px; font-weight: 600; color: #4A3D36">Tényleg névtelen?</h3>
+<p style="color: #5A4C44">Igen. Nem kérek nevet, e-mail-címet vagy regisztrációt. A kérdés név nélkül jelenik meg, és ha kell, kiveszem belőle a felismerhető részleteket.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid #E0D0C2">
+<h3 style="font-size: 19px; font-weight: 600; color: #4A3D36">Mikor jelenik meg a válasz?</h3>
+<p style="color: #5A4C44">Igyekszem minden kérdésre a lehető leggyorsabban válaszolni. Az általános válaszidő kb. 1 hét. Mivel nem kérek elérhetőséget, értesítést nem tudok küldeni: nézz vissza erre az oldalra.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid #E0D0C2">
+<h3 style="font-size: 19px; font-weight: 600; color: #4A3D36">Minden kérdésre válaszolsz?</h3>
+<p style="color: #5A4C44">Igyekszem. Ha több hasonló kérdés érkezik, egy közös válaszban is összefoglalhatom őket. Sértő vagy más személyét kiteregető kérdéseket nem teszek közzé.</p>
+</div>
+{% if beallitasok.beszelgetes %}
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="font-size: 19px; font-weight: 600; color: #4A3D36">Mi van, ha többre van szükségem egy válasznál?</h3>
+<p style="color: #5A4C44">Akkor érdemes lehet egy személyes beszélgetés. Kezdhetjük egy ingyenes, 15 perces ismerkedő alkalommal. <a href="/beszelgetes/">Időpontot foglalok</a></p>
+</div>
+{% endif %}
+<div style="background: #FBEAEC; border-radius: 20px; padding: 24px 28px; display: flex; flex-direction: column; gap: 6px; margin-top: 8px">
+<p style="font-weight: 600; color: #4A3D36">Ez nem krízisvonal</p>
+<p style="font-size: 16px; color: #5A4C44">A válasz napokat is igénybe vehet. Ha most nagyon nehéz, hívd a Lelki Elsősegély Telefonszolgálatot a 116-123-as ingyenes számon, vészhelyzetben a 112-t.</p>
+</div>
+</div>
+</section>

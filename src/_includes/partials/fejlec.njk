@@ -1,0 +1,9 @@
+<header class="fejlec">
+<a href="/" class="logo">(Y)our safe place</a>
+<nav aria-label="Fő navigáció" class="fomenu">
+{%- for m in menu %}{% if beallitasok[m.kulcs] %}
+<a href="{{ m.url }}"{% if aktiv == m.kulcs %} aria-current="page"{% endif %}>{{ m.cim }}</a>
+{%- endif %}{% endfor %}
+<a href="/#ertesites" class="gomb-rozsa">Értesítést kérek</a>
+</nav>
+</header>

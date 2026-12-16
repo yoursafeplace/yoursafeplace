@@ -1,0 +1,77 @@
+---
+layout: layouts/alap.njk
+title: Blog
+oldal: blog
+aktiv: blog
+---
+{%- set posztok = collections.blog -%}
+{%- set kiemelt = posztok | elsoKiemelt -%}
+{%- set szinek = { "Érzelmek és feldolgozás": ["#FBEAEC", "#A0675F"], "Gyakorlati feladatok": ["#DDE3D8", "#4F5B4D"], "Önértékelés és önbizalom": ["#F6E7C8", "#6B5B52"], "Közösség": ["#E9D8F4", "#5B4A66"] } -%}
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E7A6B">Blog</p>
+<h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 64px; line-height: 1.05; color: #4A3D36">Gondolatok a nehéz napokra <i style="color: #A0675F">és a jobbakra is</i></h1>
+<p style="font-size: 19px; max-width: 640px; color: #5A4C44">Közérthető írások arról, mi zajlik benned egy szakítás után, és kipróbálható feladatok, amik segíthetnek a mindennapokban.</p>
+<div role="group" aria-label="Témák" class="szuro" data-cel="#cikkek-lista" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px">
+<button type="button" data-tema="" aria-pressed="true" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #4A3D36; color: #FFF8F4; font-size: 15px; font-weight: 600; cursor: pointer">Összes</button>
+{%- for nev, sz in szinek %}
+<button type="button" data-tema="{{ nev }}" aria-pressed="false" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: {{ sz[0] }}; color: {{ sz[1] }}; font-size: 15px; font-weight: 600; cursor: pointer">{{ nev }}</button>
+{%- endfor %}
+</div>
+</section>
+
+{% if kiemelt %}
+{%- set d = kiemelt.data %}
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 72px">
+<a href="{{ kiemelt.url }}" style="display: flex; flex-wrap: wrap; border-radius: 28px; overflow: hidden; background: #FFFFFF; border: 1px solid #E8DCCF; text-decoration: none; color: inherit">
+<div style="flex: 1 1 420px; min-width: 0; min-height: 320px; background: #FBEAEC">{% if d.kep %}<img src="{{ d.kep }}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">{% endif %}</div>
+<div style="flex: 999 1 460px; min-width: 0; padding: 48px; display: flex; flex-direction: column; gap: 16px; justify-content: center">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #A0675F">Kiemelt · {{ d.kategoria }}</p>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 42px; line-height: 1.1; color: #4A3D36">{{ d.title }}</h2>
+<p style="color: #5A4C44">{{ d.kivonat }}</p>
+<p style="font-size: 14px; color: #6B5B52">{{ kiemelt.date | datum }}</p>
+<span style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600">Elolvasom</span>
+</div>
+</a>
+</section>
+{% endif %}
+
+<section id="cikkek" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 104px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px; color: #4A3D36">Legutóbbi írások</h2>
+{% if posztok.length %}
+<div id="cikkek-lista" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px">
+{%- for p in posztok %}
+{%- set d = p.data %}{% set sz = szinek[d.kategoria] or ["#F4ECE4", "#6B5B52"] %}
+<a href="{{ p.url }}" data-tema="{{ d.kategoria }}" style="border-radius: 24px; overflow: hidden; background: #FFFFFF; border: 1px solid #E8DCCF; display: flex; flex-direction: column; text-decoration: none; color: inherit">
+{% if d.kep %}<img src="{{ d.kep }}" alt="" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block">{% else %}<div style="height: 160px; background: {{ sz[0] }}"></div>{% endif %}
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: {{ sz[1] }}">{{ d.kategoria }}</p>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; line-height: 1.15; color: #4A3D36">{{ d.title }}</h3>
+<p style="font-size: 16px; color: #5A4C44">{{ d.kivonat }}</p>
+<p style="font-size: 14px; color: #6B5B52">{{ p.date | datum }}</p>
+</div>
+</a>
+{%- endfor %}
+</div>
+{% else %}
+<p style="color: #5A4C44">Hamarosan érkeznek az első írások.</p>
+{% endif %}
+</section>
+
+<section style="background: #4A3D36; color: #FFF8F4; padding: 88px 32px">
+<div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+{% if beallitasok.kviz %}
+<div style="background: #574941; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 36px; line-height: 1.1">Nem tudod, hol tartasz most?</h2>
+<p style="color: #EADFD6">Nyolc kérdés, nagyjából három perc, és megtudhatod, melyik feldolgozási szakasz jellemző rád.</p>
+<a href="/kviz/" class="gomb-rozsa" style="margin-top: auto; align-self: flex-start">Kitöltöm a kvízt</a>
+</div>
+{% endif %}
+{% if beallitasok.kerdezz %}
+<div style="background: #574941; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 36px; line-height: 1.1">Van egy kérdésed, amire nem találsz választ?</h2>
+<p style="color: #EADFD6">Kérdezz névtelenül, és az oldalon válaszolok rá. Lehet, hogy más is épp erre keresi a választ.</p>
+<a href="/kerdezz/" style="margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #C8DCC9; color: #3B4539; font-weight: 600; text-decoration: none">Kérdezek</a>
+</div>
+{% endif %}
+</div>
+</section>

@@ -1,0 +1,45 @@
+/* (Y)our safe place – közös stílusok. A legtöbb elem stílusa az oldalakon, közvetlenül az elemeken van. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFF8F4;color:#3F342E;font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:#4F5B4D}a:hover{color:#3B4539}
+h1,h2,h3,p,figure,blockquote{margin:0}
+:focus-visible{outline:2px solid #4F5B4D;outline-offset:3px}
+input,select,textarea,button{font:inherit;color:inherit}
+
+.fejlec{max-width:1200px;margin:0 auto;padding:28px 32px;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;letter-spacing:.04em;color:#6B5B52;text-decoration:none}
+.fomenu{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;font-size:15px}
+.fomenu a{text-decoration:none;color:#6B5B52}
+.fomenu a[aria-current=page]{color:#4A3D36;font-weight:700;border-bottom:2px solid #D9A7A0}
+.gomb-rozsa{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:#FFD7DC;color:#4A3D36!important;font-weight:600;text-decoration:none}
+
+.lablec{border-top:1px solid #E8DCCF;padding:40px 32px 32px;text-align:center;font-size:14px;color:#6B5B52;display:flex;flex-direction:column;gap:24px;align-items:center}
+.lablec-szoveg{max-width:760px;color:#5A4C44}
+.lablec nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}
+
+.vj-sor{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.vj-sor>figure{flex:0 0 calc((100% - 48px)/3);min-width:280px;scroll-snap-align:start}
+
+.mezo{min-height:50px;padding:0 16px;border-radius:14px;border:1px solid #B9C4B1;background:#FFF8F4;font-weight:400;width:100%}
+textarea.mezo{padding:14px 16px;min-height:160px;resize:vertical}
+.rejtett{position:absolute!important;left:-9999px}
+
+details.kerdes summary{list-style:none;cursor:pointer}
+details.kerdes summary::-webkit-details-marker{display:none}
+details.kerdes[open] .valasz-gomb .nyit{display:none}
+details.kerdes:not([open]) .valasz-gomb .zar{display:none}
+
+.tartalom h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;color:#4A3D36;margin:36px 0 12px}
+.tartalom h3{font-size:20px;color:#4A3D36;margin:28px 0 8px}
+.tartalom p,.tartalom ul,.tartalom ol{margin:0 0 16px;color:#5A4C44;font-size:18px}
+.tartalom img{border-radius:18px;margin:12px 0}
+
+@media (max-width:760px){
+  .fejlec{padding:20px}
+  .fomenu{gap:6px 16px;font-size:14px}
+  h1{font-size:44px!important}
+  h2{font-size:34px!important}
+  section{padding-left:20px!important;padding-right:20px!important}
+}

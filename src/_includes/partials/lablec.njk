@@ -1,0 +1,12 @@
+<footer class="lablec">
+<div class="lablec-szoveg"><p>{{ lablecSzoveg or "A (Y)our safe place önismereti és támogató tartalmakat, beszélgetéseket és programokat kínál. Nem minősül pszichológiai tanácsadásnak vagy pszichoterápiának, és nem helyettesíti a szakember segítségét. Krízis esetén: Lelki Elsősegély Telefonszolgálat 116-123, vészhelyzetben 112." }}</p></div>
+<nav aria-label="Lábléc">
+<a href="/">Főoldal</a>
+{%- for m in menu %}{% if beallitasok[m.kulcs] %}
+<a href="{{ m.url }}">{{ m.cim }}</a>
+{%- endif %}{% endfor %}
+<a href="/adatkezeles/">Adatkezelés</a>
+<a href="/aszf/">ÁSZF</a>
+</nav>
+<p>© {{ "now" | ev }} (Y)our safe place</p>
+</footer>
