@@ -128,6 +128,7 @@ layout: layouts/alap.njk
 <h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 44px; line-height: 1.1; color: #3B4539">Tegyél egy apró lépést önmagadért!</h2>
 <p style="color: #3F4A3D">Egy olyan közösséget építek, ahol minden érzésnek helye van. Önismereti programokkal, közös élményekkel, workshopokkal és támogató találkozásokkal szeretnélek segíteni ezen az úton.</p>
 <p style="font-weight: 600; color: #3B4539">Értesülj az elsők között a következő programokról!</p>
+{% if beallitasok.esemenyek %}<a href="/esemenyek/" style="display: inline-flex; align-items: center; align-self: flex-start; min-height: 48px; padding: 10px 24px; line-height: 1.3; border-radius: 999px; border: 1.5px solid #3B4539; color: #3B4539; font-weight: 600; text-decoration: none">Nézd meg az aktuális eseményeket →</a>{% endif %}
 </div>
 <form name="feliratkozas" method="POST" action="/koszonjuk/" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <input type="hidden" name="form-name" value="feliratkozas"><input type="hidden" name="fazis" value="főoldal"><p class="rejtett"><label>Ne töltsd ki: <input name="bot-field"></label></p>

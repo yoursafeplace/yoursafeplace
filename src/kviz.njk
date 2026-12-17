@@ -268,12 +268,14 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:12px;paddi
 <p class="err" id="mErr" aria-live="polite"></p>
 <button class="btn" type="submit">Szeretnék értesítést kapni!</button>
 <p class="small">Semmi kötelezettség. Bármikor leiratkozhatsz.</p>
+{% if beallitasok.esemenyek %}<p class="small"><a href="/esemenyek/" style="color: inherit; font-weight: 600">Addig is nézd meg az aktuális eseményeket →</a></p>{% endif %}
 </form>
 </div>
 <div id="mDone" hidden>
 <h3 id="dH"></h3>
 <p id="dP"></p>
 <button class="btn" id="mOk">Rendben</button>
+{% if beallitasok.esemenyek %}<p class="small" style="margin-top: 12px"><a href="/esemenyek/" style="color: inherit; font-weight: 600">Nézd meg az aktuális eseményeket →</a></p>{% endif %}
 </div>
 </div>
 </div>
