@@ -3,7 +3,7 @@ layout: layouts/alap.njk
 aktiv: esemenyek
 ---
 <section style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 56px; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center">
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E7A6B"><a href="/esemenyek/" style="color: inherit; text-decoration: none">Események</a>{% if tipus %} · {{ tipus }}{% endif %}</p>
 <h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 60px; line-height: 1.06; color: #4A3D36">{{ title }}</h1>
 {% if alcim %}<p style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; color: #A0675F">{{ alcim }}</p>{% endif %}
@@ -16,7 +16,8 @@ aktiv: esemenyek
 {% if allapot == "betelt" %}<p><span class="esemeny-cimke" style="background: #E8DCCF">Betelt</span></p>
 {% elif jelentkezes_urlap and allapot != "hamarosan" %}<a href="#jelentkezes" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Jelentkezem</a>{% endif %}
 </div>
-{% if kep %}<div class="esemeny-kep" style="flex: 0 1 380px; min-width: 0"><img src="{{ kep }}" alt="{{ kep_alt or title }}" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 220px 220px 24px 24px; display: block"></div>
+{% if kep and kep_fekvo %}<div class="esemeny-kep esemeny-kep-fekvo" style="flex: 1 1 460px; min-width: 0"><img src="{{ kep }}" alt="{{ kep_alt or title }}" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; display: block"></div>
+{% elif kep %}<div class="esemeny-kep" style="flex: 0 1 380px; min-width: 0"><img src="{{ kep }}" alt="{{ kep_alt or title }}" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 220px 220px 24px 24px; display: block"></div>
 {% else %}<div aria-hidden="true" class="esemeny-dekor" style="flex: 0 1 360px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFD7DC 0 22%, transparent 23%), radial-gradient(circle at 68% 40%, #DDE3D8 0 18%, transparent 19%), radial-gradient(circle at 45% 70%, #F6E7C1 0 20%, transparent 21%), radial-gradient(circle at 72% 72%, #E8DDF3 0 14%, transparent 15%), #FBEAEC"></div>{% endif %}
 </section>
 

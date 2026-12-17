@@ -64,6 +64,7 @@ details.kerdes:not([open]) .valasz-gomb .zar{display:none}
   .esemeny-dekor{display:none}
   .esemeny-kep{flex-basis:100%!important;display:flex;justify-content:center}
   .esemeny-kep img{max-width:260px}
+  .esemeny-kep-fekvo img{max-width:100%}
   .esemeny-leiras .kepsor{gap:12px}
   .kep-doboz{display:flex;justify-content:center}
   .kep-mobil-kicsi{max-width:230px!important}
