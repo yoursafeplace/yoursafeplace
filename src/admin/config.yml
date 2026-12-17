@@ -83,7 +83,7 @@ collections:
       - { label: "Alcím (a saját aloldalon)", name: alcim, widget: string, required: false }
       - { label: "Jelentkezési űrlap a saját aloldalon", name: jelentkezes_urlap, widget: boolean, default: false, hint: "A jelentkezők a Netlify Forms „workshop-jelentkezes” listájába kerülnek." }
       - { label: "Részletes leírás (a saját aloldalon)", name: body, widget: markdown, required: false }
-      - { label: "Fotó (a lezajlott eseménynél jelenik meg)", name: kep, widget: image, required: false }
+      - { label: "Fotó (a saját aloldalon felül; lezajlott eseménynél a kártyán)", name: kep, widget: image, required: false }
       - { label: "Beszámoló (az esemény után: hogyan telt?)", name: beszamolo, widget: text, required: false }
 
   - name: blog

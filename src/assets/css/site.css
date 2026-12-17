@@ -62,6 +62,9 @@ details.kerdes:not([open]) .valasz-gomb .zar{display:none}
   .vj-sor>figure{flex-basis:85%;min-width:0}
   .lablec{padding:32px 20px 28px}
   .esemeny-dekor{display:none}
+  .esemeny-kep{flex-basis:100%!important;display:flex;justify-content:center}
+  .esemeny-kep img{max-width:260px}
+  .esemeny-leiras .kepsor{gap:12px}
   .kep-doboz{display:flex;justify-content:center}
   .kep-mobil-kicsi{max-width:230px!important}
   .piktogramok{display:flex!important;flex-direction:column;max-width:330px!important}
@@ -79,3 +82,5 @@ details.kerdes:not([open]) .valasz-gomb .zar{display:none}
 .esemeny-leiras ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
 .esemeny-leiras ul li{background:#FFF8F4;border-radius:16px;padding:14px 18px}
 .esemeny-leiras h2:first-child{margin-top:0}
+.esemeny-leiras .kepsor{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:8px 0 16px}
+.esemeny-leiras .kepsor img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block;margin:0}

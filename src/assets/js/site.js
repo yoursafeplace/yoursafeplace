@@ -20,22 +20,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     siker.querySelector("[data-ujra]").addEventListener("click", function () {
       lf.reset(); siker.hidden = true; lf.hidden = false;
-      document.getElementById("level-feliratkozas").hidden = false;
-      document.getElementById("level-feliratkozva").hidden = true;
-    });
-    // Egy kattintásos feliratkozás a levélben megadott névvel és e-mail-címmel
-    var fb = siker.querySelector("[data-feliratkozas]");
-    if (fb) fb.addEventListener("click", function () {
-      var hiba = document.getElementById("level-feliratkozas-hiba"); hiba.hidden = true; fb.disabled = true;
-      var adat = new URLSearchParams({ "form-name": "feliratkozas", "keresztnev": lf.elements.nev.value || "", "email": lf.elements.email.value || "", "hozzajarulas": "igen", "fazis": "vision board workshop (levél oldal)" });
-      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: adat.toString() })
-        .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          document.getElementById("level-feliratkozas").hidden = true;
-          document.getElementById("level-feliratkozva").hidden = false;
-        })
-        .catch(function () { hiba.hidden = false; })
-        .then(function () { fb.disabled = false; });
     });
   }
   // Kapcsolat: beküldés az oldalon belül, névre szóló visszaigazolással

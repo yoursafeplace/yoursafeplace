@@ -16,7 +16,8 @@ aktiv: esemenyek
 {% if allapot == "betelt" %}<p><span class="esemeny-cimke" style="background: #E8DCCF">Betelt</span></p>
 {% elif jelentkezes_urlap and allapot != "hamarosan" %}<a href="#jelentkezes" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Jelentkezem</a>{% endif %}
 </div>
-<div aria-hidden="true" class="esemeny-dekor" style="flex: 0 1 360px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFD7DC 0 22%, transparent 23%), radial-gradient(circle at 68% 40%, #DDE3D8 0 18%, transparent 19%), radial-gradient(circle at 45% 70%, #F6E7C1 0 20%, transparent 21%), radial-gradient(circle at 72% 72%, #E8DDF3 0 14%, transparent 15%), #FBEAEC"></div>
+{% if kep %}<div class="esemeny-kep" style="flex: 0 1 380px; min-width: 0"><img src="{{ kep }}" alt="{{ kep_alt or title }}" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 220px 220px 24px 24px; display: block"></div>
+{% else %}<div aria-hidden="true" class="esemeny-dekor" style="flex: 0 1 360px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFD7DC 0 22%, transparent 23%), radial-gradient(circle at 68% 40%, #DDE3D8 0 18%, transparent 19%), radial-gradient(circle at 45% 70%, #F6E7C1 0 20%, transparent 21%), radial-gradient(circle at 72% 72%, #E8DDF3 0 14%, transparent 15%), #FBEAEC"></div>{% endif %}
 </section>
 
 <section style="background: #F4ECE4; padding: 88px 32px">
