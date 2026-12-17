@@ -17,11 +17,12 @@ aktiv: esemenyek
 <div id="kozelgo-lista" style="display: flex; flex-direction: column; gap: 20px">
 {%- for e in kozelgok %}
 {%- set d = e.data %}
-<article class="esemeny" data-datum="{{ d.datum | iso }}" style="background: #FFFFFF; border: 1px solid #E8DCCF; border-radius: 28px; padding: 28px; display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<article class="esemeny"{% if d.datum %} data-datum="{{ d.datum | iso }}"{% endif %} style="background: #FFFFFF; border: 1px solid #E8DCCF; border-radius: 28px; padding: 28px; display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
 <div style="flex: 0 0 140px; background: {{ '#FBEAEC' if loop.index is odd else '#DDE3D8' }}; border-radius: 20px; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px">
-<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A0675F">{{ d.datum | honap }}</p>
+{% if d.datum %}<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A0675F">{{ d.datum | honap }}</p>
 <p style="font-family: 'Cormorant Garamond', serif; font-size: 56px; line-height: 1; color: #4A3D36">{{ d.datum | nap }}</p>
-<p style="font-size: 14px; color: #6B5B52">{{ d.datum | napnev }}</p>
+<p style="font-size: 14px; color: #6B5B52">{{ d.datum | napnev }}</p>{% else %}<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A0675F">Időpont</p>
+<p style="font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.1; color: #4A3D36">hamarosan</p>{% endif %}
 </div>
 <div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px; justify-content: center">
 {% if d.tipus %}<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #A0675F">{{ d.tipus }}</p>{% endif %}
@@ -51,7 +52,7 @@ aktiv: esemenyek
 </div>
 </section>
 
-<section id="korabbi" style="background: #F4ECE4; padding: 96px 32px{% if not korabbiak.length %}; display: none{% endif %}">
+{% if beallitasok.korabbi_esemenyek %}<section id="korabbi" style="background: #F4ECE4; padding: 96px 32px{% if not korabbiak.length %}; display: none{% endif %}">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <p style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E7A6B">Így telt</p>
@@ -71,7 +72,7 @@ aktiv: esemenyek
 {%- endfor %}
 </div>
 </div>
-</section>
+</section>{% endif %}
 
 <script>
 /* Ha egy esemény dátuma azóta elmúlt, átkerül a korábbiak közé (az oldal újraépítése nélkül is). */
@@ -80,6 +81,7 @@ aktiv: esemenyek
   var lista = document.getElementById("kozelgo-lista");
   var elmult = 0;
   Array.prototype.slice.call(lista.querySelectorAll(".esemeny")).forEach(function (el) {
+    if (!el.getAttribute("data-datum")) return;
     var d = new Date(el.getAttribute("data-datum") + "T00:00:00");
     if (d < ma) { el.remove(); elmult++; }
   });

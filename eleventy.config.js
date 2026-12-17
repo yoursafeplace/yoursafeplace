@@ -25,8 +25,8 @@ module.exports = function (eleventyConfig) {
 
   // Események: közelgő és korábbi szétválogatás (az oldalon egy kis szkript is ellenőrzi)
   const ma = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
-  eleventyConfig.addFilter("kozelgo", (list) => (list || []).filter((e) => toDate(e.data.datum) >= ma()).sort((a, b) => toDate(a.data.datum) - toDate(b.data.datum)));
-  eleventyConfig.addFilter("korabbi", (list) => (list || []).filter((e) => toDate(e.data.datum) < ma()).sort((a, b) => toDate(b.data.datum) - toDate(a.data.datum)));
+  eleventyConfig.addFilter("kozelgo", (list) => (list || []).filter((e) => !toDate(e.data.datum) || toDate(e.data.datum) >= ma()).sort((a, b) => (toDate(a.data.datum) || 8.64e15) - (toDate(b.data.datum) || 8.64e15)));
+  eleventyConfig.addFilter("korabbi", (list) => (list || []).filter((e) => toDate(e.data.datum) && toDate(e.data.datum) < ma()).sort((a, b) => toDate(b.data.datum) - toDate(a.data.datum)));
   eleventyConfig.addFilter("ujakElol", (list) => [...(list || [])].sort((a, b) => (toDate(b.data.datum) || 0) - (toDate(a.data.datum) || 0)));
   eleventyConfig.addFilter("elsoKiemelt", (list) => (list || []).find((p) => p.data.kiemelt) || null);
   eleventyConfig.addFilter("limit", (list, n) => (list || []).slice(0, n));

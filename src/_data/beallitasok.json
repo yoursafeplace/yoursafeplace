@@ -1,7 +1,8 @@
 {
   "kviz": true,
   "beszelgetes": true,
-  "esemenyek": false,
+  "esemenyek": true,
+  "korabbi_esemenyek": false,
   "blog": false,
   "kerdezz": true,
   "level": true,

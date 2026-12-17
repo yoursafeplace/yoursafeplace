@@ -26,6 +26,7 @@ collections:
           - { label: "Kvíz oldal látható", name: kviz, widget: boolean, default: true }
           - { label: "Személyes beszélgetés oldal látható", name: beszelgetes, widget: boolean, default: true }
           - { label: "Események oldal látható", name: esemenyek, widget: boolean, default: true }
+          - { label: "Korábbi események mutatása", name: korabbi_esemenyek, widget: boolean, default: false, hint: "Bekapcsolva az Események oldal alján megjelennek a már lezajlott események." }
           - { label: "Blog látható", name: blog, widget: boolean, default: true }
           - { label: "Kérdezz tőlem oldal látható", name: kerdezz, widget: boolean, default: true }
           - { label: "Levél önmagadnak oldal látható", name: level, widget: boolean, default: true }
@@ -54,7 +55,7 @@ collections:
     folder: "src/esemenyek"
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    summary: "{{datum | date('YYYY.MM.DD.')}} – {{title}}"
+    summary: "{{title}}"
     sortable_fields: ["datum", "title"]
     fields:
       - { label: "Cím", name: title, widget: string }
@@ -62,7 +63,7 @@ collections:
         name: tipus
         widget: select
         options: ["Kreatív workshop", "Közösségi találkozó", "Szakításfeldolgozó csoport", "Önismereti program", "Online alkalom", "Egyéb"]
-      - { label: "Dátum", name: datum, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY.MM.DD.", time_format: false, hint: "Ha a dátum elmúlt, az esemény magától a Korábbi események közé kerül." }
+      - { label: "Dátum", name: datum, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY.MM.DD.", time_format: false, required: false, hint: "Ha még nincs dátum, hagyd üresen: az oldalon „Időpont hamarosan” jelenik meg. Ha a dátum elmúlt, az esemény a Korábbi események közé kerül." }
       - { label: "Időpont (pl. 10:00–13:00)", name: idopont, widget: string, required: false }
       - { label: "Helyszín", name: helyszin, widget: string, required: false }
       - { label: "Ár (pl. 12 000 Ft)", name: ar, widget: string, required: false }
