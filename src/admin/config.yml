@@ -79,6 +79,10 @@ collections:
       - { label: "Szabad helyek száma", name: szabad_helyek, widget: string, required: false }
       - { label: "Jelentkezési link (pl. űrlap vagy fizetési oldal)", name: jelentkezes_link, widget: string, required: false }
       - { label: "Rövid leírás", name: leiras, widget: text, required: false }
+      - { label: "Saját aloldal (részletes leírással)", name: reszletes, widget: boolean, default: false, hint: "Bekapcsolva az eseménynek saját oldala lesz, a kártyán „Részletek és jelentkezés” gombbal." }
+      - { label: "Alcím (a saját aloldalon)", name: alcim, widget: string, required: false }
+      - { label: "Jelentkezési űrlap a saját aloldalon", name: jelentkezes_urlap, widget: boolean, default: false, hint: "A jelentkezők a Netlify Forms „workshop-jelentkezes” listájába kerülnek." }
+      - { label: "Részletes leírás (a saját aloldalon)", name: body, widget: markdown, required: false }
       - { label: "Fotó (a lezajlott eseménynél jelenik meg)", name: kep, widget: image, required: false }
       - { label: "Beszámoló (az esemény után: hogyan telt?)", name: beszamolo, widget: text, required: false }
 

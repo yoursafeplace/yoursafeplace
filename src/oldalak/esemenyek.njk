@@ -31,7 +31,10 @@ aktiv: esemenyek
 <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: #6B5B52">{% if d.idopont %}<span>{{ d.idopont }}</span>{% endif %}{% if d.helyszin %}<span>{{ d.helyszin }}</span>{% endif %}{% if d.ar %}<span>{{ d.ar }}</span>{% endif %}{% if d.letszam %}<span>Max. {{ d.letszam }} fő</span>{% endif %}</div>
 </div>
 <div class="esemeny-gomb" style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; justify-content: center">
-{% if d.allapot == "betelt" %}
+{% if d.reszletes and d.allapot != "betelt" %}
+{% if d.allapot == "nyitott" %}{% if d.szabad_helyek %}<span style="padding: 6px 14px; border-radius: 999px; background: #DDE3D8; color: #3B4539; font-size: 14px; font-weight: 600">Még {{ d.szabad_helyek }} szabad hely</span>{% endif %}{% else %}<span style="padding: 6px 14px; border-radius: 999px; background: #FBEAEC; color: #7A4F49; font-size: 14px; font-weight: 600">Hamarosan nyílik a jelentkezés</span>{% endif %}
+<a href="{{ e.url }}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 10px 24px; line-height: 1.3; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Részletek és jelentkezés</a>
+{% elif d.allapot == "betelt" %}
 <span style="padding: 6px 14px; border-radius: 999px; background: #E8DCCF; color: #4A3D36; font-size: 14px; font-weight: 600">Betelt</span>
 <a href="/#ertesites" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #4F5B4D; color: #3B4539; font-weight: 600; text-decoration: none">Szólj a következőről</a>
 {% elif d.allapot == "hamarosan" or not d.jelentkezes_link %}
