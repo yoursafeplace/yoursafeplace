@@ -188,69 +188,6 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:12px;paddi
 
 </main>
 {% endraw %}{% include "partials/lablec.njk" %}{% raw %}
-<div class="modal" id="pModal" role="dialog" aria-modal="true" aria-labelledby="pH" style="z-index:20">
-<div class="box pbox">
-<button class="x" id="pX" aria-label="Bezárás">×</button>
-<h3 id="pH">Adatkezelési tájékoztató</h3>
-<p class="small" style="text-align:left;margin:0 0 18px!important">Hatályos: 2026. december 11-től</p>
-
-<h4>1. Ki kezeli az adataidat?</h4>
-<p>A (Y)our safe place szakításfeldolgozó kvízt és a hozzá kapcsolódó értesítéseket üzemeltető adatkezelő:</p>
-<ul>
-<li>Név: <mark>[Adatkezelő neve]</mark></li>
-<li>Cím: <mark>[Székhely vagy levelezési cím]</mark></li>
-<li>E-mail: <mark>[Kapcsolattartási e-mail-cím]</mark></li>
-</ul>
-
-<h4>2. Milyen adatokat kezelünk, és miért?</h4>
-<p><b>a) A kvíz kitöltése</b></p>
-<ul>
-<li><b>Adatok:</b> nemed, életkorod, a szakítás óta eltelt idő, a nyolc kérdésre adott válaszaid, valamint a kiszámolt pontszámok és az eredményed.</li>
-<li><b>Nem kérjük</b> a nevedet vagy az e-mail-címedet, és a válaszaidat nem kapcsoljuk össze veled.</li>
-<li><b>Cél:</b> az eredményed kiszámítása, a kvíz fejlesztése és összesített, név nélküli statisztikák készítése.</li>
-<li><b>Jogalap:</b> az adatkezelő jogos érdeke a kvíz fejlesztéséhez (GDPR 6. cikk (1) bekezdés f) pont). Ez ellen bármikor tiltakozhatsz.</li>
-<li><b>Megőrzés:</b> legfeljebb <mark>[2 év]</mark>, ezután töröljük az adatokat.</li>
-</ul>
-<p>Mivel a válaszok név nélkül érkeznek, utólag általában nem tudjuk őket egyértelműen hozzád kötni.</p>
-
-<p><b>b) Feliratkozás az értesítésekre</b></p>
-<ul>
-<li><b>Adatok:</b> keresztneved, e-mail-címed, a hozzájárulásod ténye és időpontja, valamint a kvízben kapott fázis.</li>
-<li><b>Cél:</b> értesítés a programokról, workshopokról és közösségi alkalmakról; a kapott fázis alapján hozzád illő tartalmak küldése.</li>
-<li><b>Jogalap:</b> a hozzájárulásod (GDPR 6. cikk (1) bekezdés a) pont). A hozzájárulást bármikor visszavonhatod a levelek alján található leiratkozó linkkel vagy egy e-maillel. A visszavonás nem érinti a korábbi adatkezelés jogszerűségét.</li>
-<li><b>Megőrzés:</b> amíg le nem iratkozol.</li>
-<li><b>Életkor:</b> feliratkozni 16 éves kortól lehet.</li>
-</ul>
-
-<h4>3. Kik férhetnek hozzá az adataidhoz?</h4>
-<p>Az adataidat nem adjuk el, és nem adjuk át harmadik félnek marketingcélra. Az oldal működéséhez az alábbi szolgáltatókat (adatfeldolgozókat) vesszük igénybe:</p>
-<ul>
-<li><b>Netlify, Inc.</b> (USA) – tárhely és az űrlapok fogadása. Az Európai Unión kívülre történő adattovábbítás megfelelő garanciák mellett történik (például az EU–USA adatvédelmi keretrendszer vagy általános szerződési feltételek alapján).</li>
-<li><b>Google</b> – a betűtípusok (Google Fonts) betöltése. Ilyenkor a böngésződ IP-címe a Google-hoz kerülhet.</li>
-<li><mark>[Hírlevélküldő szolgáltató neve]</mark> – a feliratkozók listájának kezelése és a levelek kiküldése.</li>
-</ul>
-
-<h4>4. Sütik</h4>
-<p>Az oldal nem használ sütiket és követőkódokat.</p>
-
-<h4>5. Adatbiztonság</h4>
-<p>Az oldal titkosított (HTTPS) kapcsolaton keresztül működik, és az adatokhoz csak az adatkezelő fér hozzá.</p>
-
-<h4>6. Milyen jogaid vannak?</h4>
-<p>Kérheted, hogy hozzáférj az adataidhoz, kijavítsuk, töröljük vagy korlátozzuk a kezelésüket, illetve hogy géppel olvasható formában kiadjuk őket. Tiltakozhatsz az adatkezelés ellen, és a hozzájárulásodat bármikor visszavonhatod. Kérésedet a <mark>[Kapcsolattartási e-mail-cím]</mark> címre küldheted, és legfeljebb egy hónapon belül válaszolunk.</p>
-
-<h4>7. Hová fordulhatsz panasszal?</h4>
-<p>Ha úgy érzed, hogy megsértettük az adatvédelmi jogaidat, panaszt tehetsz a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (NAIH):</p>
-<ul>
-<li>Cím: 1055 Budapest, Falk Miksa utca 9–11.</li>
-<li>Postacím: 1363 Budapest, Pf. 9.</li>
-<li>Telefon: +36 1 391 1400</li>
-<li>E-mail: ugyfelszolgalat@naih.hu · Honlap: <a href="https://naih.hu" target="_blank" rel="noopener">naih.hu</a></li>
-</ul>
-<p>Jogaid megsértése esetén bírósághoz is fordulhatsz; a pert a lakóhelyed szerinti törvényszék előtt is megindíthatod.</p>
-<button class="btn" id="pOk" style="margin-top:10px">Bezárás</button>
-</div>
-</div>
 <!-- Netlify Forms: rejtett űrlapok, hogy a Netlify felismerje a mezőket -->
 <form name="kviz-valaszok" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nem"><input name="eletkor"><input name="szakitas_ota"><input name="q1"><input name="q2"><input name="q3"><input name="q4"><input name="q5"><input name="q6"><input name="q7"><input name="q8"><input name="eredmeny_tipus"><input name="fazisok"><input name="score_f1"><input name="score_f2"><input name="score_f3"><input name="score_f4"><input name="score_f5"></form>
 <form name="feliratkozas" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="keresztnev"><input name="email"><input name="hozzajarulas"><input name="fazis"></form>
@@ -264,7 +201,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:12px;paddi
 <form id="sub" novalidate>
 <label class="fld">Keresztneved<input id="fn" autocomplete="given-name"></label>
 <label class="fld">E-mail-címed<input id="em" type="email" autocomplete="email"></label>
-<label class="chk"><input type="checkbox" id="ok"><span>Hozzájárulok, hogy e-mailben értesítést kapjak a programokról. Az <button type="button" class="lnk openP">adatkezelési tájékoztatót</button> megismertem.</span></label>
+<label class="chk"><input type="checkbox" id="ok"><span>Hozzájárulok, hogy e-mailben értesítést kapjak a programokról. Az <a href="/adatkezeles/" target="_blank" rel="noopener">adatkezelési tájékoztatót</a> megismertem.</span></label>
 <p class="err" id="mErr" aria-live="polite"></p>
 <button class="btn" type="submit">Szeretnék értesítést kapni!</button>
 <p class="small">Semmi kötelezettség. Bármikor leiratkozhatsz.</p>
@@ -418,12 +355,6 @@ $('sub').addEventListener('submit',e=>{e.preventDefault();
  send('feliratkozas',{keresztnev:fn,email:em,hozzajarulas:'igen',fazis:lastPhase})
   .then(()=>{done(`Köszönöm, ${fn}! 🤍`,'Sikeresen feliratkoztál. Hamarosan jelentkezem a hozzád illő programokkal.');$('sub').reset()})
   .catch(()=>done('Ez most nem sikerült','Valami hiba történt a küldés közben. Kérlek, próbáld újra egy kicsit később.'))});
-const PM=$('pModal');let pLast=null;
-const openP=()=>{pLast=document.activeElement;PM.classList.add('on');PM.querySelector('.box').scrollTop=0;setTimeout(()=>$('pX').focus(),50)};
-const closeP=()=>{PM.classList.remove('on');pLast&&pLast.focus()};
-document.addEventListener('click',e=>{if(e.target.closest('.openP')){e.preventDefault();openP()}});
-$('pX').addEventListener('click',closeP);$('pOk').addEventListener('click',closeP);PM.addEventListener('click',e=>{if(e.target===PM)closeP()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PM.classList.contains('on')){e.stopImmediatePropagation();closeP()}},true);
 window.__score=score;
 }
 </script>
