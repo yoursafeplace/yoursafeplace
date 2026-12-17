@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var fb = siker.querySelector("[data-feliratkozas]");
     if (fb) fb.addEventListener("click", function () {
       var hiba = document.getElementById("level-feliratkozas-hiba"); hiba.hidden = true; fb.disabled = true;
-      var adat = new URLSearchParams({ "form-name": "feliratkozas", "keresztnev": lf.elements.nev.value || "", "email": lf.elements.email.value || "", "hozzajarulas": "igen", "fazis": "levél önmagadnak oldal" });
+      var adat = new URLSearchParams({ "form-name": "feliratkozas", "keresztnev": lf.elements.nev.value || "", "email": lf.elements.email.value || "", "hozzajarulas": "igen", "fazis": "vision board workshop (levél oldal)" });
       fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: adat.toString() })
         .then(function (r) {
           if (!r.ok) throw new Error(r.status);
