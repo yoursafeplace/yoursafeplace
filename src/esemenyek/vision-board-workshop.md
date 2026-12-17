@@ -1,7 +1,7 @@
 ---
 title: "Vision board készítő workshop"
 tipus: Kreatív workshop
-datum: 2026-12-29
+datum: 2026-12-30
 idopont: "17:00–20:00"
 helyszin: "Budapest, Korányi Sándor u. 30."
 ar: "Ingyenes"
