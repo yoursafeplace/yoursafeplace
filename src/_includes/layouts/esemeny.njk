@@ -8,7 +8,7 @@ aktiv: esemenyek
 <h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 60px; line-height: 1.06; color: #4A3D36">{{ title }}</h1>
 {% if alcim %}<p style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; color: #A0675F">{{ alcim }}</p>{% endif %}
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-{% if datum %}<span class="esemeny-cimke">📅 {{ datum | datum }}{% if idopont %}, {{ idopont }}{% endif %}</span>{% endif %}
+{% if datum %}<span class="esemeny-cimke">📅 {{ datum | datum }}, {{ datum | napnev }}{% if idopont %}, {{ idopont }}{% endif %}</span>{% endif %}
 {% if helyszin %}<span class="esemeny-cimke">📍 {{ helyszin }}</span>{% endif %}
 {% if ar %}<span class="esemeny-cimke" style="background: #DDE3D8; color: #3B4539">💛 {{ ar }}</span>{% endif %}
 {% if letszam %}<span class="esemeny-cimke">👥 Legfeljebb {{ letszam }} fő</span>{% endif %}
