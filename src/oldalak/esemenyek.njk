@@ -22,11 +22,13 @@ aktiv: esemenyek
 <div style="flex: 0 0 140px; background: {{ '#FBEAEC' if loop.index is odd else '#DDE3D8' }}; border-radius: 20px; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px">
 {% if d.datum %}<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A0675F">{{ d.datum | honap }}</p>
 <p style="font-family: 'Cormorant Garamond', serif; font-size: 56px; line-height: 1; color: #4A3D36">{{ d.datum | nap }}</p>
-<p style="font-size: 14px; color: #6B5B52">{{ d.datum | napnev }}</p>{% else %}<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A0675F">Időpont</p>
+<p style="font-size: 14px; color: #6B5B52">{{ d.datum | napnev }}</p>{% elif d.datum_szoveg %}<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A0675F">Hamarosan</p>
+<p style="font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.1; color: #4A3D36">{{ d.datum_szoveg }}</p>{% else %}<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A0675F">Időpont</p>
 <p style="font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.1; color: #4A3D36">hamarosan</p>{% endif %}
 </div>
 <div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px; justify-content: center">
 {% if d.tipus %}<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #A0675F">{{ d.tipus }}</p>{% endif %}
+{% if d.allapot == "betelt" %}<span style="align-self: flex-start; display: inline-flex; padding: 8px 20px; border-radius: 999px; background: #A0675F; color: #FFF8F4; font-size: 16px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Betelt</span>{% endif %}
 <h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 34px; line-height: 1.1; color: #4A3D36">{{ d.title }}</h3>
 {% if d.leiras %}<div style="color: #5A4C44">{{ d.leiras | md | safe }}</div>{% endif %}
 <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: #6B5B52">{% if d.idopont %}<span>{{ d.idopont }}</span>{% endif %}{% if d.helyszin %}<span>{{ d.helyszin }}</span>{% endif %}{% if d.ar %}<span>{{ d.ar }}</span>{% endif %}{% if d.letszam %}<span>Max. {{ d.letszam }} fő</span>{% endif %}</div>
@@ -34,9 +36,8 @@ aktiv: esemenyek
 <div class="esemeny-gomb" style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; justify-content: center">
 {% if d.reszletes and d.allapot != "betelt" %}
 {% if d.allapot == "nyitott" %}{% if d.szabad_helyek %}<span style="padding: 6px 14px; border-radius: 999px; background: #DDE3D8; color: #3B4539; font-size: 14px; font-weight: 600">Még {{ d.szabad_helyek }} szabad hely</span>{% endif %}{% else %}<span style="padding: 6px 14px; border-radius: 999px; background: #FBEAEC; color: #7A4F49; font-size: 14px; font-weight: 600">Hamarosan nyílik a jelentkezés</span>{% endif %}
-<a href="{{ e.url }}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 10px 24px; line-height: 1.3; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Részletek és jelentkezés</a>
+<a href="{{ e.url }}{% if d.allapot == 'hamarosan' and d.jelentkezes_urlap %}#varolista{% endif %}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 10px 24px; line-height: 1.3; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">{{ "Részletek és feliratkozás" if d.allapot == "hamarosan" else "Részletek és jelentkezés" }}</a>
 {% elif d.allapot == "betelt" %}
-<span style="padding: 6px 14px; border-radius: 999px; background: #E8DCCF; color: #4A3D36; font-size: 14px; font-weight: 600">Betelt</span>
 {% if d.reszletes and d.jelentkezes_urlap %}<a href="{{ e.url }}#varolista" style="display: inline-flex; align-items: center; min-height: 48px; padding: 10px 24px; line-height: 1.3; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Feliratkozom a következőre</a>{% else %}<a href="/#ertesites" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #4F5B4D; color: #3B4539; font-weight: 600; text-decoration: none">Szólj a következőről</a>{% endif %}
 {% elif d.allapot == "hamarosan" or not d.jelentkezes_link %}
 <span style="padding: 6px 14px; border-radius: 999px; background: #FBEAEC; color: #7A4F49; font-size: 14px; font-weight: 600">Hamarosan nyílik a jelentkezés</span>

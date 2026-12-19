@@ -76,6 +76,7 @@ collections:
           - { label: "Nyitott – lehet jelentkezni", value: "nyitott" }
           - { label: "Hamarosan nyílik", value: "hamarosan" }
           - { label: "Betelt", value: "betelt" }
+      - { label: "Időpont szövegesen, ha még nincs pontos dátum (pl. 2027. január)", name: datum_szoveg, widget: string, required: false }
       - { label: "Betelt – cím (ha betelt, ez jelenik meg a várólista fölött)", name: betelt_cim, widget: string, required: false }
       - { label: "Betelt – szöveg", name: betelt_szoveg, widget: text, required: false }
       - { label: "Szabad helyek száma", name: szabad_helyek, widget: string, required: false }
