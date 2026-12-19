@@ -76,6 +76,8 @@ collections:
           - { label: "Nyitott – lehet jelentkezni", value: "nyitott" }
           - { label: "Hamarosan nyílik", value: "hamarosan" }
           - { label: "Betelt", value: "betelt" }
+      - { label: "Betelt – cím (ha betelt, ez jelenik meg a várólista fölött)", name: betelt_cim, widget: string, required: false }
+      - { label: "Betelt – szöveg", name: betelt_szoveg, widget: text, required: false }
       - { label: "Szabad helyek száma", name: szabad_helyek, widget: string, required: false }
       - { label: "Jelentkezési link (pl. űrlap vagy fizetési oldal)", name: jelentkezes_link, widget: string, required: false }
       - { label: "Rövid leírás", name: leiras, widget: text, required: false }

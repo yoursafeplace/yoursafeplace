@@ -6,7 +6,9 @@ idopont: "17:00–20:00"
 helyszin: "Budapest, Korányi Sándor u. 30."
 ar: "Ingyenes"
 letszam: 10
-allapot: nyitott
+allapot: betelt
+betelt_cim: "A december 30-i workshop betelt"
+betelt_szoveg: "Köszönöm, hogy ilyen sokan jelentkeztetek! Ha szeretnél ott lenni a következőn, iratkozz fel: ha lesz elég érdeklődő, januárban is szervezek egy vision board készítő workshopot, és elsőként neked szólok."
 reszletes: true
 jelentkezes_urlap: true
 jelentkezes_link: ""

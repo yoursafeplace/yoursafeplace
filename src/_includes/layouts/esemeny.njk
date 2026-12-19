@@ -13,7 +13,7 @@ aktiv: esemenyek
 {% if ar %}<span class="esemeny-cimke" style="background: #DDE3D8; color: #3B4539">💛 {{ ar }}</span>{% endif %}
 {% if letszam %}<span class="esemeny-cimke">👥 Legfeljebb {{ letszam }} fő</span>{% endif %}
 </div>
-{% if allapot == "betelt" %}<p><span class="esemeny-cimke" style="background: #E8DCCF">Betelt</span></p>
+{% if allapot == "betelt" %}<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><span class="esemeny-cimke" style="background: #E8DCCF; font-weight: 600">Betelt</span>{% if jelentkezes_urlap %}<a href="#varolista" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Feliratkozom a következőre</a>{% endif %}</div>
 {% elif jelentkezes_urlap and allapot != "hamarosan" %}<a href="#jelentkezes" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Jelentkezem</a>{% endif %}
 </div>
 {% if kep and kep_fekvo %}<div class="esemeny-kep esemeny-kep-fekvo" style="flex: 1 1 460px; min-width: 0"><img src="{{ kep }}" alt="{{ kep_alt or title }}" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; display: block"></div>
@@ -44,6 +44,27 @@ aktiv: esemenyek
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #3B4539">Van valami, amit tudnom kell? <span style="font-weight: 400; color: #5A6657">(nem kötelező)</span><textarea name="megjegyzes" rows="3" class="mezo" style="border-color: #C9D2C3; background: #FFF8F4"></textarea></label>
 <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #3F4A3D"><input type="checkbox" name="hozzajarulas" value="igen" required style="width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #4F5B4D"><span>Hozzájárulok, hogy a megadott adataimat a jelentkezésem kezeléséhez és a workshoppal kapcsolatos tájékoztatáshoz felhasználják. Az <a href="/adatkezeles/">adatkezelési tájékoztatót</a> és az <a href="/aszf/">ÁSZF-et</a> megismertem.</span></label>
 <button type="submit" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 0; background: #4F5B4D; color: #FFF8F4; font-weight: 600; cursor: pointer">Jelentkezem a workshopra</button>
+</form>
+</div>
+</section>
+{% endif %}
+{% if jelentkezes_urlap and allapot == "betelt" %}
+<section id="varolista" style="padding: 88px 32px">
+<div style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #A0675F">Betelt</p>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 44px; line-height: 1.1; color: #4A3D36">{{ betelt_cim or "Ez az alkalom betelt" }}</h2>
+<div style="color: #5A4C44; display: flex; flex-direction: column; gap: 12px">{% if betelt_szoveg %}{{ betelt_szoveg | md | safe }}{% else %}<p>Köszönöm, hogy ilyen sokan jelentkeztetek! Ha szeretnél ott lenni a következőn, iratkozz fel. Ha lesz elég érdeklődő, szervezek egy újabb alkalmat, és elsőként neked szólok.</p>{% endif %}</div>
+</div>
+<form name="workshop-varolista" method="POST" action="/koszonjuk-varolista/" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 420px; min-width: 0; background: #DDE3D8; border-radius: 32px; padding: 36px 32px; display: flex; flex-direction: column; gap: 16px">
+<input type="hidden" name="form-name" value="workshop-varolista">
+<input type="hidden" name="esemeny" value="{{ title }}">
+<p class="rejtett"><label>Ne töltsd ki: <input name="bot-field"></label></p>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #3B4539">Neved<input type="text" name="nev" required autocomplete="name" class="mezo" style="border-color: #C9D2C3; background: #FFF8F4"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: #3B4539">E-mail-címed<input type="email" name="email" required autocomplete="email" class="mezo" style="border-color: #C9D2C3; background: #FFF8F4"></label>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #3F4A3D"><input type="checkbox" name="hozzajarulas" value="igen" required style="width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #4F5B4D"><span>Hozzájárulok, hogy e-mailben értesítést kapjak, ha újabb alkalom indul. Az <a href="/adatkezeles/">adatkezelési tájékoztatót</a> megismertem.</span></label>
+<button type="submit" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 0; background: #4F5B4D; color: #FFF8F4; font-weight: 600; cursor: pointer">Feliratkozom a következőre</button>
+<p style="font-size: 14px; color: #4F5B4D; text-align: center">Semmi kötelezettség – a feliratkozás nem foglal helyet.</p>
 </form>
 </div>
 </section>
