@@ -103,7 +103,7 @@ lablecSzoveg: "Az egyéni támogató beszélgetések célja a szakítást követ
 {%- for v in visszajelzesek.lista %}
 <figure style="margin: 0; background: #FFF8F4; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
 <p aria-hidden="true" style="font-family: 'Cormorant Garamond', serif; font-size: 72px; line-height: 0.6; height: 32px; color: #D9A7A0">„</p>
-<blockquote style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.45; font-style: italic; color: #4A3D36">{{ v.szoveg }}</blockquote>
+<blockquote style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.45; font-style: italic; color: #4A3D36">{{ v.szoveg | escape | replace("\n", "<br>") | safe }}</blockquote>
 <figcaption style="margin-top: auto; font-size: 15px; font-weight: 600; color: #6B5B52">{{ v.nev }}</figcaption>
 </figure>
 {%- endfor %}

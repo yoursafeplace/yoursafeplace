@@ -1,8 +1,16 @@
 {
   "lista": [
     {
+      "szoveg": "Éreztem, hogy te nem ítélsz el engem azért, mert még itt tartok. Mert egy idő után már barátokkal szemben már kínosan éreztem magam, hogy még ennyi idő után is a volt barátomon pörgök, de azt éreztem, hogy te megérted azt, hogy még ennyi idő után is fáj és amikor elmondtad, hogy volt szakításod, amit 18 hónapig tartott feldolgozni, akkor azt éreztem, hogy nem vagyok gáz és sikerült elfogadnom ezt magamban. Ez pedig nagyot lendített rajtam utána, hogy el tudjam őt engedni.",
+      "nev": "H.Zs. – 29 éves, nő"
+    },
+    {
       "szoveg": "Volt egy történet, aminek kapcsán megerősítettél abban, hogy ideje végleg lezárnom. Ha nem beszélgettünk volna róla, lehet, hogy még sokáig foglalkoztatott volna a dolog, de így viszonylag gyorsan sikerült továbblendülnöm.",
       "nev": "M.C. – 30 éves, nő"
+    },
+    {
+      "szoveg": "A beszélgetéseink során leginkább azt éreztem, hogy megbízhatok benned.\nA saját tapasztalataid alapján adsz tanácsot, ami sokat segít! Az egyik tanácsod, hogy ne pazaroljam olyan emberekre az időm, akik nem tesznek hozzám semmit, mert feleslegesek, azóta is hatással van rám. Igazi komfortember vagy számomra, akivel biztonságban érzem magam, és akinek bátran elmondhatom, ami bennem van.",
+      "nev": "F.E. – 23 éves, nő"
     },
     {
       "szoveg": "Amikor van egy sztorim, amit szeretnék megosztani veled, azt érzem, hogy te így bekészülsz és a figyelmed száz százalékát megkapom.",
@@ -11,14 +19,6 @@
     {
       "szoveg": "Az egyik mondatod, ami különösen megmaradt bennem, az a „Hát ez gyatya” volt.",
       "nev": "Anonim – 28 éves, nő"
-    },
-    {
-      "szoveg": "A beszélgetéseink során leginkább azt éreztem, hogy megbízhatok benned. Igazi komfortember vagy számomra, akivel biztonságban érzem magam, és akinek bátran elmondhatom, ami bennem van.",
-      "nev": "F.E. – 23 éves, nő"
-    },
-    {
-      "szoveg": "Éreztem, hogy te nem ítélsz el engem azért, mert még itt tartok. Mert egy idő után már barátokkal szemben már kínosan éreztem magam, hogy még ennyi idő után is ezen pörgök, de azt éreztem, hogy te megérted azt, hogy még ennyi idő után is fáj és amikor elmondtad, hogy volt szakításod, amit 18 hónapig tartott feldolgozni, akkor azt éreztem, hogy nem vagyok gáz és sikerült elfogadnom ezt magamban. Ez pedig nagyot lendített rajtam utána, hogy el tudjam engedni.",
-      "nev": "H.Zs. – 29 éves"
     }
   ]
 }
