@@ -10,6 +10,8 @@ allapot: betelt
 betelt_cim: "A december 30-i workshop betelt"
 betelt_szoveg: "Köszönöm, hogy ilyen sokan jelentkeztetek! Ha valaki visszamondja a részvételt, a várólistáról a feliratkozás sorrendjében értesítem a következőt. Iratkozz fel, és ha felszabadul egy hely, szólok."
 betelt_megjegyzes: "Ha sokan érdeklődnek, januárban is tartok egy vision board készítő workshopot – a várólistára feliratkozva arról is elsőként értesülsz."
+masik_alkalom_szoveg: "Jó hír: december 29-én, kedden is tartok egy alkalmat – oda még lehet jelentkezni!"
+masik_alkalom_link: "/esemenyek/vision-board-workshop-december-29/"
 reszletes: true
 jelentkezes_urlap: true
 jelentkezes_link: ""

@@ -81,6 +81,8 @@ collections:
       - { label: "Feliratkozás link (ha még nincs jelentkezés, ide visz a Feliratkozom gomb)", name: feliratkozas_link, widget: string, required: false }
       - { label: "Betelt – cím (ha betelt, ez jelenik meg a várólista fölött)", name: betelt_cim, widget: string, required: false }
       - { label: "Betelt – szöveg", name: betelt_szoveg, widget: text, required: false }
+      - { label: "Betelt – másik alkalom szövege (pl. Dec. 29-re még van hely)", name: masik_alkalom_szoveg, widget: string, required: false }
+      - { label: "Betelt – másik alkalom linkje", name: masik_alkalom_link, widget: string, required: false }
       - { label: "Betelt – mellékes megjegyzés (kiemelt kis doboz)", name: betelt_megjegyzes, widget: string, required: false }
       - { label: "Szabad helyek száma", name: szabad_helyek, widget: string, required: false }
       - { label: "Jelentkezési link (pl. űrlap vagy fizetési oldal)", name: jelentkezes_link, widget: string, required: false }
