@@ -13,7 +13,7 @@ aktiv: esemenyek
 {% if ar %}<span class="esemeny-cimke" style="background: #DDE3D8; color: #3B4539">💛 {{ ar }}</span>{% endif %}
 {% if letszam %}<span class="esemeny-cimke">👥 Legfeljebb {{ letszam }} fő</span>{% endif %}
 </div>
-{% if allapot == "betelt" %}<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 999px; background: #A0675F; color: #FFF8F4; font-size: 17px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Betelt</span>{% if jelentkezes_urlap %}<a href="#varolista" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Feliratkozom a várólistára</a>{% endif %}</div>
+{% if allapot == "betelt" %}<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 999px; background: #A0675F; color: #FFF8F4; font-size: 17px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Betelt</span>{% if jelentkezes_urlap and varolista != false %}<a href="#varolista" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Feliratkozom a várólistára</a>{% elif masik_alkalom_link %}<a href="{{ masik_alkalom_link }}" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Jelentkezem a másik alkalomra</a>{% endif %}</div>
 {% elif jelentkezes_urlap and allapot == "hamarosan" %}<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><span class="esemeny-cimke" style="background: #FBEAEC; color: #7A4F49">Hamarosan nyílik a jelentkezés</span><a href="#varolista" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Feliratkozom</a></div>
 {% elif jelentkezes_urlap %}<a href="#jelentkezes" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600; text-decoration: none">Jelentkezem</a>{% endif %}
 </div>
@@ -60,7 +60,7 @@ aktiv: esemenyek
 {% if masik_alkalom_link %}<a href="{{ masik_alkalom_link }}" style="display: flex; flex-direction: column; gap: 10px; background: #DDE3D8; border-radius: 20px; padding: 18px 22px; color: #3B4539; text-decoration: none"><b style="font-size: 18px">{{ masik_alkalom_szoveg or "Van még egy alkalom, ahová lehet jelentkezni!" }}</b><span style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #4F5B4D; color: #FFF8F4; font-weight: 600">Megnézem és jelentkezem →</span></a>{% endif %}
 {% if betelt_megjegyzes %}<p style="background: #FBEAEC; border-radius: 16px; padding: 14px 18px; font-size: 16px; color: #5A4C44">💡 {{ betelt_megjegyzes }}</p>{% endif %}
 </div>
-<form name="workshop-varolista" method="POST" action="/koszonjuk-varolista/" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 420px; min-width: 0; background: #DDE3D8; border-radius: 32px; padding: 36px 32px; display: flex; flex-direction: column; gap: 16px">
+{% if varolista != false %}<form name="workshop-varolista" method="POST" action="/koszonjuk-varolista/" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 420px; min-width: 0; background: #DDE3D8; border-radius: 32px; padding: 36px 32px; display: flex; flex-direction: column; gap: 16px">
 <input type="hidden" name="form-name" value="workshop-varolista">
 <input type="hidden" name="esemeny" value="{{ title }}{% if datum %} – {{ datum | datum }}{% elif datum_szoveg %} – {{ datum_szoveg }}{% endif %}">
 <p class="rejtett"><label>Ne töltsd ki: <input name="bot-field"></label></p>
@@ -69,7 +69,7 @@ aktiv: esemenyek
 <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #3F4A3D"><input type="checkbox" name="hozzajarulas" value="igen" required style="width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #4F5B4D"><span>Hozzájárulok, hogy e-mailben értesítést kapjak, {{ "ha felszabadul egy hely, vagy ha újabb alkalom indul" if teli else "ha megnyílik a jelentkezés" }}. Az <a href="/adatkezeles/">adatkezelési tájékoztatót</a> megismertem.</span></label>
 <button type="submit" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 0; background: #4F5B4D; color: #FFF8F4; font-weight: 600; cursor: pointer">{{ "Feliratkozom a várólistára" if teli else "Feliratkozom" }}</button>
 <p style="font-size: 14px; color: #4F5B4D; text-align: center">Semmi kötelezettség – a feliratkozás még nem foglal helyet.</p>
-</form>
+</form>{% endif %}
 </div>
 </section>
 {% endif %}
