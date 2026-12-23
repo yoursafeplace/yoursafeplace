@@ -25,7 +25,7 @@ Ezen a kötetlen, alkotós estén te is megalkothatod a 2027-es vision boardodat
 ## Mi vár rád?
 
 - ✨ rövid ráhangolódás és egy kis visszatekintés az elmúlt időszakra
-- ✨ közös gondolkodás arról, mit szeretnél több helyet adni az életedben
+- ✨ közös gondolkodás arról, minek szeretnél több helyet adni az életedben
 - ✨ saját vision board készítése képekből, szavakból és színekből
 - ✨ beszélgetés egy biztonságos, elfogadó, kis létszámú csoportban (mindenki csak annyit oszt meg, amennyit szeretne)
 
