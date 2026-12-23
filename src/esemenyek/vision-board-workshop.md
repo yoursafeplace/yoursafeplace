@@ -18,6 +18,7 @@ jelentkezes_link: ""
 szabad_helyek: ""
 leiras: "Kötetlen, alkotós este, ahol megalkothatod a 2027-es vision boardodat – képekből, szavakból és színekből, egy biztonságos, kis létszámú csoportban."
 alcim: "Alkotós este az év végén – a 2027-es éved térképe"
+og_kep: "/assets/img/og-vb-dec30.jpg"
 kep: "/assets/img/vb-asztal-fekvo.jpg"
 kep_fekvo: true
 kep_alt: "Gyertyafényes asztal, rajta félkész vision boardok, magazinkivágások és virágok"

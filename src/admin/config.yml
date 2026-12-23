@@ -80,6 +80,7 @@ collections:
       - { label: "Kiemelés (pl. Érdeklődés függvényében kerül megrendezésre)", name: kiemeles, widget: string, required: false }
       - { label: "Feliratkozás link (ha még nincs jelentkezés, ide visz a Feliratkozom gomb)", name: feliratkozas_link, widget: string, required: false }
       - { label: "Várólista (ha betelt, lehessen-e feliratkozni)", name: varolista, widget: boolean, default: true, required: false }
+      - { label: "Megosztási kép (Facebookhoz, 1200×630)", name: og_kep, widget: image, required: false }
       - { label: "Betelt – cím (ha betelt, ez jelenik meg a várólista fölött)", name: betelt_cim, widget: string, required: false }
       - { label: "Betelt – szöveg", name: betelt_szoveg, widget: text, required: false }
       - { label: "Betelt – másik alkalom szövege (pl. Dec. 29-re még van hely)", name: masik_alkalom_szoveg, widget: string, required: false }
