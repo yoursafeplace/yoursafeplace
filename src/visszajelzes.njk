@@ -1,0 +1,96 @@
+---
+layout: layouts/alap.njk
+title: Visszajelzés a vision board workshopról
+leiras: "Pár kérdés a vision board estről – a válaszaid segítenek, hogy a következő alkalom még jobb legyen."
+permalink: /visszajelzes/
+aktiv: esemenyek
+eleventyExcludeFromCollections: true
+---
+{% set kerdes = "display: flex; flex-direction: column; gap: 10px; border: 0; padding: 0; margin: 0" %}
+{% set cim = "font-size: 17px; font-weight: 600; color: #4A3D36; padding: 0; margin: 0 0 4px" %}
+{% set opcio = "display: flex; gap: 12px; align-items: flex-start; font-size: 16px; color: #5A4C44; cursor: pointer" %}
+{% set doboz = "width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #4F5B4D" %}
+{% set skala = "flex: 1 1 0; min-width: 52px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border-radius: 14px; border: 1px solid #E0D0C2; background: #FFFFFF; font-size: 18px; font-weight: 600; color: #4A3D36; cursor: pointer" %}
+<section style="max-width: 860px; margin: 0 auto; padding: 56px 32px 40px; display: flex; flex-direction: column; gap: 18px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E7A6B">Visszajelzés</p>
+<h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 56px; line-height: 1.08; color: #4A3D36">Milyen volt a <i style="color: #A0675F">vision board</i> est?</h1>
+<p style="font-size: 19px; color: #5A4C44">Köszönöm, hogy ott voltál! Pár perc az egész, és nagyon sokat segít, hogy a következő alkalom még jobb legyen. A neved megadása nem kötelező, névtelenül is kitöltheted.</p>
+</section>
+
+<section style="background: #F4ECE4; padding: 56px 32px 88px">
+<div style="max-width: 860px; margin: 0 auto; background: #FFF8F4; border-radius: 32px; padding: 44px 40px">
+<form name="workshop-visszajelzes" method="POST" action="/koszonjuk-visszajelzes/" data-netlify="true" netlify-honeypot="bot-field" style="display: flex; flex-direction: column; gap: 34px">
+<input type="hidden" name="form-name" value="workshop-visszajelzes">
+<p class="rejtett"><label>Ne töltsd ki: <input name="bot-field"></label></p>
+
+<fieldset style="{{ kerdes }}">
+<legend style="{{ cim }}">Melyik alkalmon voltál?</legend>
+<label style="{{ opcio }}"><input type="radio" name="alkalom" value="2026. december 29." required style="{{ doboz }}" data-alkalom="dec29"><span>2026. december 29., kedd</span></label>
+<label style="{{ opcio }}"><input type="radio" name="alkalom" value="2026. december 30." style="{{ doboz }}" data-alkalom="dec30"><span>2026. december 30., szerda</span></label>
+</fieldset>
+
+<fieldset style="{{ kerdes }}">
+<legend style="{{ cim }}">Összességében mennyire érezted jól magad?</legend>
+<div style="display: flex; gap: 8px">
+{% for n in [1, 2, 3, 4, 5] %}<label style="{{ skala }}"><input type="radio" name="osszkep" value="{{ n }}" required style="accent-color: #4F5B4D; margin: 0">{{ n }}</label>{% endfor %}
+</div>
+<p style="display: flex; justify-content: space-between; font-size: 14px; color: #6E7A6B; margin: 0"><span>1 – egyáltalán nem</span><span>5 – nagyon</span></p>
+</fieldset>
+
+<fieldset style="{{ kerdes }}">
+<legend style="{{ cim }}">Mennyire érezted magad biztonságban és elfogadva a csoportban?</legend>
+<div style="display: flex; gap: 8px">
+{% for n in [1, 2, 3, 4, 5] %}<label style="{{ skala }}"><input type="radio" name="biztonsag" value="{{ n }}" required style="accent-color: #4F5B4D; margin: 0">{{ n }}</label>{% endfor %}
+</div>
+<p style="display: flex; justify-content: space-between; font-size: 14px; color: #6E7A6B; margin: 0"><span>1 – egyáltalán nem</span><span>5 – teljesen</span></p>
+</fieldset>
+
+<label style="display: flex; flex-direction: column; gap: 8px; {{ cim }}">Mi tetszett a legjobban?
+<textarea name="legjobb" rows="4" placeholder="Egy pillanat, egy beszélgetés, egy érzés…" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF; min-height: 120px; font-weight: 400"></textarea></label>
+
+<label style="display: flex; flex-direction: column; gap: 8px; {{ cim }}">Min változtatnál, vagy mi hiányzott?
+<textarea name="valtoztatas" rows="4" placeholder="Bármi jöhet, a kritikának is nagyon örülök." class="mezo" style="border-color: #E0D0C2; background: #FFFFFF; min-height: 120px; font-weight: 400"></textarea></label>
+
+<fieldset style="{{ kerdes }}">
+<legend style="{{ cim }}">Ajánlanád a barátaidnak?</legend>
+<label style="{{ opcio }}"><input type="radio" name="ajanlas" value="igen" style="{{ doboz }}"><span>Igen, biztosan</span></label>
+<label style="{{ opcio }}"><input type="radio" name="ajanlas" value="talán" style="{{ doboz }}"><span>Talán</span></label>
+<label style="{{ opcio }}"><input type="radio" name="ajanlas" value="nem" style="{{ doboz }}"><span>Nem</span></label>
+</fieldset>
+
+<fieldset style="{{ kerdes }}">
+<legend style="{{ cim }}">Milyen programokra jönnél szívesen legközelebb? <span style="font-weight: 400; color: #6E7A6B">(több is jelölhető)</span></legend>
+<label style="{{ opcio }}"><input type="checkbox" name="kovetkezo" value="újabb vision board est" style="{{ doboz }}"><span>Újabb vision board est</span></label>
+<label style="{{ opcio }}"><input type="checkbox" name="kovetkezo" value="kreatív workshop" style="{{ doboz }}"><span>Más kreatív workshop</span></label>
+<label style="{{ opcio }}"><input type="checkbox" name="kovetkezo" value="közösségi találkozó" style="{{ doboz }}"><span>Kötetlen közösségi találkozó</span></label>
+<label style="{{ opcio }}"><input type="checkbox" name="kovetkezo" value="önismereti, önbizalom program" style="{{ doboz }}"><span>Önismereti vagy önbizalomfejlesztő program</span></label>
+<label style="{{ opcio }}"><input type="checkbox" name="kovetkezo" value="szakításfeldolgozó csoport" style="{{ doboz }}"><span>Szakításfeldolgozó kiscsoport</span></label>
+<label style="{{ opcio }}"><input type="checkbox" name="kovetkezo" value="egyéni beszélgetés" style="{{ doboz }}"><span>Egyéni online beszélgetés</span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: #5A4C44">Egyéb ötlet:
+<input type="text" name="kovetkezo_egyeb" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF"></label>
+</fieldset>
+
+<fieldset style="{{ kerdes }}">
+<legend style="{{ cim }}">Megjelenhet a visszajelzésed az oldalamon vagy a közösségi felületeimen?</legend>
+<label style="{{ opcio }}"><input type="radio" name="idezes" value="igen, keresztnévvel" style="{{ doboz }}"><span>Igen, a keresztnevemmel</span></label>
+<label style="{{ opcio }}"><input type="radio" name="idezes" value="igen, név nélkül" style="{{ doboz }}"><span>Igen, de név nélkül</span></label>
+<label style="{{ opcio }}"><input type="radio" name="idezes" value="nem" checked style="{{ doboz }}"><span>Nem, csak neked szól</span></label>
+</fieldset>
+
+<label style="display: flex; flex-direction: column; gap: 8px; {{ cim }}">Keresztneved <span style="font-weight: 400; color: #6E7A6B; font-size: 15px">(nem kötelező)</span>
+<input type="text" name="nev" autocomplete="given-name" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF; font-weight: 400"></label>
+
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #5A4C44"><input type="checkbox" name="hozzajarulas" value="igen" required style="{{ doboz }}"><span>Hozzájárulok, hogy a válaszaimat a programok fejlesztéséhez, illetve a fent megjelölt módon felhasználják. Az <a href="/adatkezeles/">adatkezelési tájékoztatót</a> megismertem.</span></label>
+
+<button type="submit" style="align-self: flex-start; min-height: 52px; padding: 0 30px; border-radius: 999px; border: 0; background: #4F5B4D; color: #FFF8F4; font-weight: 600; cursor: pointer">Elküldöm a visszajelzésem</button>
+</form>
+</div>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var a = new URLSearchParams(location.search).get("alkalom");
+  if (!a) return;
+  var r = document.querySelector('[data-alkalom="' + a + '"]');
+  if (r) r.checked = true;
+});
+</script>
