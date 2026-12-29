@@ -48,7 +48,7 @@ eleventyExcludeFromCollections: true
 <fieldset style="{{ kerdes }}">
 <legend style="{{ cim }}">Mennyire tetszett a páros feladat?</legend>
 <div style="display: flex; gap: 8px">
-{% for n in [1, 2, 3, 4, 5] %}<label style="{{ skala }}"><input type="radio" name="paros_feladat" value="{{ n }}" style="accent-color: #4F5B4D; margin: 0">{{ n }}</label>{% endfor %}
+{% for n in [1, 2, 3, 4, 5] %}<label style="{{ skala }}"><input type="radio" name="paros_feladat" value="{{ n }}" required style="accent-color: #4F5B4D; margin: 0">{{ n }}</label>{% endfor %}
 </div>
 <p style="display: flex; justify-content: space-between; font-size: 14px; color: #6E7A6B; margin: 0"><span>1 – egyáltalán nem</span><span>5 – nagyon</span></p>
 </fieldset>
@@ -56,7 +56,7 @@ eleventyExcludeFromCollections: true
 <fieldset style="{{ kerdes }}">
 <legend style="{{ cim }}">Mennyire tetszett a meditáció?</legend>
 <div style="display: flex; gap: 8px">
-{% for n in [1, 2, 3, 4, 5] %}<label style="{{ skala }}"><input type="radio" name="meditacio" value="{{ n }}" style="accent-color: #4F5B4D; margin: 0">{{ n }}</label>{% endfor %}
+{% for n in [1, 2, 3, 4, 5] %}<label style="{{ skala }}"><input type="radio" name="meditacio" value="{{ n }}" required style="accent-color: #4F5B4D; margin: 0">{{ n }}</label>{% endfor %}
 </div>
 <p style="display: flex; justify-content: space-between; font-size: 14px; color: #6E7A6B; margin: 0"><span>1 – egyáltalán nem</span><span>5 – nagyon</span></p>
 </fieldset>
