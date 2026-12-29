@@ -45,14 +45,6 @@ eleventyExcludeFromCollections: true
 <p style="display: flex; justify-content: space-between; font-size: 14px; color: #6E7A6B; margin: 0"><span>1 – egyáltalán nem</span><span>5 – teljesen</span></p>
 </fieldset>
 
-<fieldset style="{{ kerdes }}">
-<legend style="{{ cim }}">Milyen volt az előzetes kommunikáció (e-mailek)? <span style="font-weight: 400; color: #6E7A6B">(több is jelölhető)</span></legend>
-<label style="{{ opcio }}"><input type="checkbox" name="elokommunikacio" value="tetszett" style="{{ doboz }}"><span>Tetszett</span></label>
-<label style="{{ opcio }}"><input type="checkbox" name="elokommunikacio" value="minden infó benne volt" style="{{ doboz }}"><span>Minden infó benne volt</span></label>
-<label style="{{ opcio }}"><input type="checkbox" name="elokommunikacio" value="semleges" style="{{ doboz }}"><span>Semleges</span></label>
-<label style="{{ opcio }}"><input type="checkbox" name="elokommunikacio" value="kicsit sok volt" style="{{ doboz }}"><span>Kicsit sok volt</span></label>
-</fieldset>
-
 <label style="display: flex; flex-direction: column; gap: 8px; {{ cim }}">Mi tetszett a legjobban?
 <textarea name="legjobb" rows="4" placeholder="Egy pillanat, egy beszélgetés, egy érzés…" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF; min-height: 120px; font-weight: 400"></textarea></label>
 
@@ -87,10 +79,16 @@ eleventyExcludeFromCollections: true
 <label style="display: flex; flex-direction: column; gap: 8px; {{ cim }}">Kiknek ajánlanád a (Y)our safe place programjait és közösségét?
 <textarea name="kinek_ajanlanad" rows="4" placeholder="Például: annak, aki most ment át egy szakításon, vagy aki…" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF; min-height: 120px; font-weight: 400"></textarea></label>
 
+<fieldset style="{{ kerdes }}">
+<legend style="{{ cim }}">Milyen volt az előzetes kommunikáció (e-mailek)? <span style="font-weight: 400; color: #6E7A6B">(több is jelölhető)</span></legend>
+<label style="{{ opcio }}"><input type="checkbox" name="elokommunikacio" value="tetszett" style="{{ doboz }}"><span>Tetszett</span></label>
+<label style="{{ opcio }}"><input type="checkbox" name="elokommunikacio" value="minden infó benne volt" style="{{ doboz }}"><span>Minden infó benne volt</span></label>
+<label style="{{ opcio }}"><input type="checkbox" name="elokommunikacio" value="semleges" style="{{ doboz }}"><span>Semleges</span></label>
+<label style="{{ opcio }}"><input type="checkbox" name="elokommunikacio" value="kicsit sok volt" style="{{ doboz }}"><span>Kicsit sok volt</span></label>
+</fieldset>
+
 <label style="display: flex; flex-direction: column; gap: 8px; {{ cim }}">Keresztneved <span style="font-weight: 400; color: #6E7A6B; font-size: 15px">(nem kötelező)</span>
 <input type="text" name="nev" autocomplete="given-name" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF; font-weight: 400"></label>
-
-<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #5A4C44"><input type="checkbox" name="hozzajarulas" value="igen" required style="{{ doboz }}"><span>Hozzájárulok, hogy a válaszaimat a programok fejlesztéséhez, illetve a fent megjelölt módon felhasználják. Az <a href="/adatkezeles/">adatkezelési tájékoztatót</a> megismertem.</span></label>
 
 <button type="submit" style="align-self: flex-start; min-height: 52px; padding: 0 30px; border-radius: 999px; border: 0; background: #4F5B4D; color: #FFF8F4; font-weight: 600; cursor: pointer">Elküldöm a visszajelzésem</button>
 </form>
