@@ -100,6 +100,9 @@ eleventyExcludeFromCollections: true
 <label style="{{ opcio }}"><input type="radio" name="idezes" value="nem" style="{{ doboz }}"><span>Nem, csak neked szól</span></label>
 </fieldset>
 
+<label style="display: flex; flex-direction: column; gap: 8px; {{ cim }}">Kiknek ajánlanád a (Y)our safe place programjait és közösségét?
+<textarea name="kinek_ajanlanad" rows="4" placeholder="Például: annak, aki most ment át egy szakításon, vagy aki…" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF; min-height: 120px; font-weight: 400"></textarea></label>
+
 <label style="display: flex; flex-direction: column; gap: 8px; {{ cim }}">Keresztneved <span style="font-weight: 400; color: #6E7A6B; font-size: 15px">(nem kötelező)</span>
 <input type="text" name="nev" autocomplete="given-name" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF; font-weight: 400"></label>
 
