@@ -61,6 +61,14 @@ eleventyExcludeFromCollections: true
 <p style="display: flex; justify-content: space-between; font-size: 14px; color: #6E7A6B; margin: 0"><span>1 – egyáltalán nem</span><span>5 – nagyon</span></p>
 </fieldset>
 
+<fieldset style="{{ kerdes }}">
+<legend style="{{ cim }}">Milyen volt az előzetes kommunikáció (e-mailek)? <span style="font-weight: 400; color: #6E7A6B">(több is jelölhető)</span></legend>
+<label style="{{ opcio }}"><input type="checkbox" name="elokommunikacio" value="tetszett" style="{{ doboz }}"><span>Tetszett</span></label>
+<label style="{{ opcio }}"><input type="checkbox" name="elokommunikacio" value="minden infó benne volt" style="{{ doboz }}"><span>Minden infó benne volt</span></label>
+<label style="{{ opcio }}"><input type="checkbox" name="elokommunikacio" value="semleges" style="{{ doboz }}"><span>Semleges</span></label>
+<label style="{{ opcio }}"><input type="checkbox" name="elokommunikacio" value="kicsit sok volt" style="{{ doboz }}"><span>Kicsit sok volt</span></label>
+</fieldset>
+
 <label style="display: flex; flex-direction: column; gap: 8px; {{ cim }}">Mi tetszett a legjobban?
 <textarea name="legjobb" rows="4" placeholder="Egy pillanat, egy beszélgetés, egy érzés…" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF; min-height: 120px; font-weight: 400"></textarea></label>
 
