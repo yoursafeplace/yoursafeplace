@@ -45,6 +45,22 @@ eleventyExcludeFromCollections: true
 <p style="display: flex; justify-content: space-between; font-size: 14px; color: #6E7A6B; margin: 0"><span>1 – egyáltalán nem</span><span>5 – teljesen</span></p>
 </fieldset>
 
+<fieldset style="{{ kerdes }}">
+<legend style="{{ cim }}">Mennyire tetszett a páros feladat?</legend>
+<div style="display: flex; gap: 8px">
+{% for n in [1, 2, 3, 4, 5] %}<label style="{{ skala }}"><input type="radio" name="paros_feladat" value="{{ n }}" style="accent-color: #4F5B4D; margin: 0">{{ n }}</label>{% endfor %}
+</div>
+<p style="display: flex; justify-content: space-between; font-size: 14px; color: #6E7A6B; margin: 0"><span>1 – egyáltalán nem</span><span>5 – nagyon</span></p>
+</fieldset>
+
+<fieldset style="{{ kerdes }}">
+<legend style="{{ cim }}">Mennyire tetszett a meditáció?</legend>
+<div style="display: flex; gap: 8px">
+{% for n in [1, 2, 3, 4, 5] %}<label style="{{ skala }}"><input type="radio" name="meditacio" value="{{ n }}" style="accent-color: #4F5B4D; margin: 0">{{ n }}</label>{% endfor %}
+</div>
+<p style="display: flex; justify-content: space-between; font-size: 14px; color: #6E7A6B; margin: 0"><span>1 – egyáltalán nem</span><span>5 – nagyon</span></p>
+</fieldset>
+
 <label style="display: flex; flex-direction: column; gap: 8px; {{ cim }}">Mi tetszett a legjobban?
 <textarea name="legjobb" rows="4" placeholder="Egy pillanat, egy beszélgetés, egy érzés…" class="mezo" style="border-color: #E0D0C2; background: #FFFFFF; min-height: 120px; font-weight: 400"></textarea></label>
 
@@ -60,7 +76,6 @@ eleventyExcludeFromCollections: true
 
 <fieldset style="{{ kerdes }}">
 <legend style="{{ cim }}">Milyen programokra jönnél szívesen legközelebb? <span style="font-weight: 400; color: #6E7A6B">(több is jelölhető)</span></legend>
-<label style="{{ opcio }}"><input type="checkbox" name="kovetkezo" value="újabb vision board est" style="{{ doboz }}"><span>Újabb vision board est</span></label>
 <label style="{{ opcio }}"><input type="checkbox" name="kovetkezo" value="kreatív workshop" style="{{ doboz }}"><span>Más kreatív workshop</span></label>
 <label style="{{ opcio }}"><input type="checkbox" name="kovetkezo" value="közösségi találkozó" style="{{ doboz }}"><span>Kötetlen közösségi találkozó</span></label>
 <label style="{{ opcio }}"><input type="checkbox" name="kovetkezo" value="önismereti, önbizalom program" style="{{ doboz }}"><span>Önismereti vagy önbizalomfejlesztő program</span></label>
@@ -74,7 +89,7 @@ eleventyExcludeFromCollections: true
 <legend style="{{ cim }}">Megjelenhet a visszajelzésed az oldalamon vagy a közösségi felületeimen?</legend>
 <label style="{{ opcio }}"><input type="radio" name="idezes" value="igen, keresztnévvel" style="{{ doboz }}"><span>Igen, a keresztnevemmel</span></label>
 <label style="{{ opcio }}"><input type="radio" name="idezes" value="igen, név nélkül" style="{{ doboz }}"><span>Igen, de név nélkül</span></label>
-<label style="{{ opcio }}"><input type="radio" name="idezes" value="nem" checked style="{{ doboz }}"><span>Nem, csak neked szól</span></label>
+<label style="{{ opcio }}"><input type="radio" name="idezes" value="nem" style="{{ doboz }}"><span>Nem, csak neked szól</span></label>
 </fieldset>
 
 <label style="display: flex; flex-direction: column; gap: 8px; {{ cim }}">Keresztneved <span style="font-weight: 400; color: #6E7A6B; font-size: 15px">(nem kötelező)</span>
